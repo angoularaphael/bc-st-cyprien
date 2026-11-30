@@ -176,6 +176,17 @@ const PAGES = [
     changefreq: "yearly", priority: "0.3",
     imgs: [],
   },
+  /* Les partenaires du réseau (30/11/2026) : l’affiche « Merci à nos partenaires »,
+     puis le logo de chacun, légendé par sa présentation. */
+  {
+    loc: "/partenaires/", src: ["src/pages/partenaires/index.astro", "src/partenaires.json"],
+    changefreq: "monthly", priority: "0.4",
+    imgs: [
+      ["/assets/partenaires/affiche-merci-a-nos-partenaires.webp", "Merci à nos partenaires — Boxing Center", "L’affiche des six partenaires du Boxing Center : Karting 2 Muret, Agest, Tutti Pizza, ISP Nettoyage, Hôtel L’Hotan et O2."],
+      ...JSON.parse(fs.readFileSync(path.join(ROOT, "src/partenaires.json"), "utf8")).partenaires
+        .map((p) => [`/assets/partenaires/logo-${p.id}.webp`, `${p.nom} — partenaire du Boxing Center`, p.texte]),
+    ],
+  },
   /* Une page par discipline (13/10/2026) : sa photo d'en-tête et ses photos
      de plateau, avec le texte alternatif écrit d'après le cliché. */
   ...await pagesDisciplines(),

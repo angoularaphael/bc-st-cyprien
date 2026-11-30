@@ -159,6 +159,7 @@ function mountFooter() {
             <h4>Le réseau</h4>
             ${ext(LINKS.groupe, "Boxing Center — le groupe")}
             ${ext(LINKS.boutique, "Boutique")}
+            <a href="/partenaires/">Partenaires du club</a>
           </div>
           <div class="footer__col">
             <h4>Suivre</h4>
@@ -355,7 +356,9 @@ function initKinetics() {
  * seul endroit, rejoué à chaque refresh (donc après les rendus tardifs). */
 function syncPhone(scope = document) {
   const href = `tel:${SALLE.phoneHref}`;
-  scope.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+  /* data-tel-tiers : le numéro d’un AUTRE (un partenaire, 30/11/2026). Le réaligner sur
+     celui de la salle ferait composer le club à qui veut appeler le karting. */
+  scope.querySelectorAll('a[href^="tel:"]:not([data-tel-tiers])').forEach((a) => {
     if (a.getAttribute("href") !== href) a.setAttribute("href", href);
     // le libellé n’est réécrit QUE s’il est lui-même un numéro : on ne touche
     // pas à « Savoir qui encadre · … » ni à aucune phrase.

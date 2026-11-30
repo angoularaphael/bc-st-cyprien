@@ -1,0 +1,244 @@
+---
+/* LES PARTENAIRES (30/11/2026) — page demandée pour tous les sites Boxing
+   Center : l’activité de chaque partenaire, ses coordonnées, et ses remises
+   s’il y en a. Logos détourés des affiches « Merci à notre partenaire »
+   publiées par Boxing Center ; coordonnées en texte, lisibles par Google
+   et les assistants. Données : src/partenaires.json (phrases propres à ce
+   site). Liens sortants en rel="sponsored" : ce sont des partenaires. */
+import DATA from "../../partenaires.json";
+import { SALLE } from "../../../public/assets/js/data.js";
+import { SITE as SITE_INFO, creatorJsonLd, AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
+const P = DATA.partenaires;
+const BASE = "https://club-boxe-toulouse.com";
+const URL = BASE + "/partenaires/";
+const IMG = "/assets/partenaires";
+const TITRE = "Partenaires du club | Boxing Center Saint-Cyprien";
+const DESC = "Les entreprises partenaires du Boxing Center, vues de la rive gauche : Agest, O2, ISP Nettoyage, Karting 2 Muret, Tutti Pizza et l’Hôtel L’Hotan, avec leurs coordonnées.";
+const OG = BASE + "/assets/img/og/pages/partenaires.jpg";
+const OG_ALT = "Six entreprises aux côtés du club : les logos de Karting 2 Muret, Agest, Tutti Pizza, ISP Nettoyage, l’Hôtel L’Hotan et O2";
+const tel = (t) => "+33" + t.replace(/\D/g, "").slice(1);
+const entite = (p) => {
+  const e = { "@type": p.type, name: p.nom, description: p.texte };
+  if (p.adresse) {
+    e.address = { "@type": "PostalAddress", addressLocality: p.adresse.ville, addressCountry: "FR" };
+    if (p.adresse.rue) e.address.streetAddress = p.adresse.rue;
+    if (p.adresse.cp) e.address.postalCode = p.adresse.cp;
+  }
+  if (p.secteur) e.areaServed = p.secteur;
+  if (p.tel) e.telephone = tel(p.tel);
+  if (p.courriel) e.email = p.courriel;
+  if (p.site) e.url = p.site;
+  e.logo = `${BASE}${IMG}/logo-${p.id}.webp`;
+  return e;
+};
+const LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "CollectionPage", "@id": URL + "#webpage", url: URL, name: TITRE, description: DESC, inLanguage: "fr-FR",
+      isPartOf: { "@id": BASE + "/#website" }, breadcrumb: { "@id": URL + "#breadcrumb" },
+      primaryImageOfPage: { "@type": "ImageObject", url: OG, width: 1200, height: 630 },
+      mainEntity: { "@id": URL + "#partenaires" } },
+    { "@type": "WebSite", "@id": `${SITE_INFO.url}/#website`, url: `${SITE_INFO.url}/`, name: SITE_INFO.nom, inLanguage: "fr-FR",
+      creator: creatorJsonLd(), author: { "@id": AUTEUR_PRINCIPAL.id } },
+    { "@type": "BreadcrumbList", "@id": URL + "#breadcrumb", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: BASE + "/" },
+      { "@type": "ListItem", position: 2, name: "Partenaires du club", item: URL } ] },
+    { "@type": "ItemList", "@id": URL + "#partenaires", name: "Les partenaires du Boxing Center", numberOfItems: P.length,
+      itemListElement: P.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: entite(p) })) },
+  ],
+});
+---
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{TITRE}</title>
+  <meta name="description" content={DESC} />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content={AUTEUR_PRINCIPAL.nom} />
+  <meta name="geo.region" content="FR-31" />
+  <meta name="geo.placename" content="Toulouse — Saint-Cyprien" />
+  <link rel="canonical" href={URL} />
+  <meta name="theme-color" content="#0b0d14" />
+  <link rel="icon" href="/favicon-16.png?i=3" type="image/png" sizes="16x16" />
+  <link rel="icon" href="/favicon.png?i=3" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon-48.png?i=3" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/favicon-96.png?i=3" type="image/png" sizes="96x96" />
+  <link rel="shortcut icon" href="/favicon.png?i=3" />
+  <link rel="icon" href="/favicon-192.png?i=3" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?i=3" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Boxing Center Saint-Cyprien" />
+  <meta property="og:title" content={TITRE} />
+  <meta property="og:description" content={DESC} />
+  <meta property="og:url" content={URL} />
+  <meta property="og:image" content={OG} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={OG_ALT} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={TITRE} />
+  <meta name="twitter:description" content={DESC} />
+  <meta name="twitter:image" content={OG} />
+  <meta name="twitter:image:alt" content={OG_ALT} />
+  <link rel="preload" as="image" href="/assets/img/sc/ring-seul.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=b18" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=42" />
+  <script is:inline type="application/ld+json" set:html={LD}></script>
+  <style is:inline>
+    /* Le chapô fait six lignes sur le ring et ses fresques : un voile sous le texte seulement
+       (à gauche sur grand écran, partout sur téléphone), la photo reste nette à droite. */
+    .pt-phero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(90deg, rgba(var(--void-rgb), .8) 0%, rgba(var(--void-rgb), .55) 45%, rgba(var(--void-rgb), 0) 78%); }
+    @media (max-width: 759px) { .pt-phero::before { background: rgba(var(--void-rgb), .6); } }
+    /* Six fiches : une, deux ou trois colonnes — jamais une rangée à moitié vide. */
+    .pt-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(.9rem, 2vw, 1.3rem); grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 640px) { .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .pt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    /* La fiche : un panneau blanc aux coins doux de la salle claire, le logo en tête, un filet bleu — le bleu du ring. */
+    .pt { position: relative; display: flex; flex-direction: column; background: var(--paper-2); border: 1px solid var(--line);
+      border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 2px rgba(var(--ink-rgb), .05), 0 18px 40px -28px rgba(var(--blue-rgb), .35); }
+    .pt__logo { position: relative; margin: 0; aspect-ratio: 16 / 10; background: var(--paper-2); border-bottom: 3px solid var(--spark); }
+    .pt__logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .pt__corps { flex: 1; display: flex; flex-direction: column; gap: .55rem; padding: 1.15rem 1.2rem 1.35rem; }
+    .pt__act { align-self: flex-start; padding: .32rem .7rem; border-radius: 999px; background: rgba(var(--blue-rgb), .08);
+      color: var(--spark-2); font: 600 .72rem/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+    .pt__nom { margin: .15rem 0 0; font: 700 clamp(1.25rem, 1.1rem + .6vw, 1.55rem)/1.1 var(--f-display); letter-spacing: -.02em; color: var(--ink); }
+    .pt__desc { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.55; }
+    /* Les coordonnées, alignées en bas de chaque fiche : le téléphone est au même étage d’une fiche à l’autre. */
+    .pt__coord { margin: auto 0 0; padding-top: .95rem; border-top: 1px solid var(--line); display: grid; gap: .55rem; }
+    .pt__coord div { display: grid; gap: .1rem; }
+    .pt__coord dt { font: 600 .68rem/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .pt__coord dd { margin: 0; color: var(--ink); font-size: .95rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .pt__coord a { color: var(--spark-2); text-decoration: underline; text-decoration-color: rgba(var(--blue-rgb), .35); text-underline-offset: 3px; }
+    .pt__coord a:hover, .pt__coord a:focus-visible { text-decoration-color: currentColor; }
+    .pt .nw { white-space: nowrap; }
+    /* L’affiche « Merci à nos partenaires », à côté de ce qu’elle dit. */
+    .pt-affiche { display: grid; gap: clamp(1.8rem, 5vw, 3.5rem); align-items: center; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 860px) { .pt-affiche { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); } }
+    .pt-affiche__fig { margin: 0; justify-self: center; width: min(100%, 340px); }
+    .pt-affiche__fig img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line);
+      box-shadow: 0 30px 60px -30px rgba(var(--ink-rgb), .45); }
+    .pt-affiche h2 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); margin: 1rem 0 1.1rem; }
+  </style>
+  <script is:inline>document.documentElement.classList.add('fx');</script>
+</head>
+
+<body data-page="partenaires">
+  <a class="sr-only" href="#main">Aller au contenu</a>
+  <div id="nav"></div>
+  <div id="drawer"></div>
+
+  <main id="main">
+    <header class="phero pt-phero" aria-label="Les partenaires du Boxing Center">
+      <img class="phero__bg" src="/assets/img/sc/ring-seul.webp" alt="Le ring de boxe anglaise du Boxing Center Saint-Cyprien, devant les fresques de boxeurs" loading="eager" fetchpriority="high" decoding="async" />
+      <div class="phero__spot" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow" data-reveal style="margin-top:1.1rem">Partenaires · Saint-Cyprien</p>
+        <h1 class="display"><span class="reveal-mask"><span>Six entreprises</span></span><span class="reveal-mask"><span class="tint">aux côtés du club.</span></span></h1>
+        <p class="lead" data-reveal>Du circuit de karting de Muret à la pizzeria de Villemur-sur-Tarn, six entreprises soutiennent les clubs Boxing Center, dont celui de la rue Sainte-Lucie. Ce que fait chacune, son adresse et son téléphone&nbsp;: tout est sur sa fiche.</p>
+        <div class="phero__mark" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <section class="section" aria-label="Les six partenaires">
+      <div class="wrap">
+        <ul class="pt-grid" data-reveal-group>
+          {P.map((p) => (
+            <li class="pt">
+              <figure class="pt__logo"><img src={`${IMG}/logo-${p.id}-600.webp`} srcset={`${IMG}/logo-${p.id}-600.webp 600w, ${IMG}/logo-${p.id}.webp 1200w`}
+                sizes="(min-width: 1024px) 400px, (min-width: 640px) 46vw, 92vw" alt={`Logo ${p.nomDe}`} width="1200" height="750"
+                loading="lazy" decoding="async" /></figure>
+              <div class="pt__corps">
+                <span class="pt__act">{p.activite}</span>
+                <h2 class="pt__nom">{p.nom}</h2>
+                <p class="pt__desc">{p.texte}</p>
+                <dl class="pt__coord">
+                  {p.adresse && (<div><dt>{p.adresse.rue ? "Adresse" : "Ville"}</dt><dd>{p.adresse.rue && `${p.adresse.rue}, `}<span class="nw">{[p.adresse.cp, p.adresse.ville].filter(Boolean).join(" ")}</span></dd></div>)}
+                  {p.secteur && (<div><dt>Secteur</dt><dd>{p.secteur}</dd></div>)}
+                  {p.tel && (<div><dt>Téléphone</dt><dd><a href={`tel:${tel(p.tel)}`} data-tel-tiers>{p.tel}</a></dd></div>)}
+                  {p.courriel && (<div><dt>Courriel</dt><dd><a href={`mailto:${p.courriel}`}>{p.courriel}</a></dd></div>)}
+                  {p.remise && (<div><dt>Remise adhérent</dt><dd>{p.remise}</dd></div>)}
+                  {p.site && (<div><dt>Site</dt><dd><a href={p.site} target="_blank" rel="sponsored noopener">{p.siteAffiche}&nbsp;↗</a></dd></div>)}
+                </dl>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t-affiche" style="padding-top:0">
+      <div class="wrap pt-affiche">
+        <div data-reveal>
+          <span class="eyebrow">L’affiche</span>
+          <h2 class="display" id="t-affiche">Un seul merci, <span class="tint">six logos.</span></h2>
+          <p class="lead">Boxing Center a consacré une affiche «&nbsp;Merci à notre partenaire&nbsp;» à chacun, puis les a réunis sur celle-ci, dans le même ordre que les fiches.</p>
+        </div>
+        <figure class="pt-affiche__fig" data-reveal><img src={`${IMG}/affiche-merci-a-nos-partenaires-640.webp`}
+          srcset={`${IMG}/affiche-merci-a-nos-partenaires-640.webp 640w, ${IMG}/affiche-merci-a-nos-partenaires.webp 1024w`}
+          sizes="(min-width: 860px) 340px, 88vw" width="1024" height="1536" loading="lazy" decoding="async"
+          alt="L’affiche « Merci à nos partenaires » signée Boxing Center : Karting 2 Muret, Agest, Tutti Pizza, ISP Nettoyage, l’Hôtel L’Hotan et O2" /></figure>
+      </div>
+    </section>
+
+    <section class="gong" aria-label="Devenir partenaire du club">
+      <span class="gong__mark" aria-hidden="true"><b>Boxing Center</b><i>Saint-Cyprien</i></span>
+      <div class="gong__inner">
+        <span class="eyebrow" style="justify-content:center" data-reveal>Devenir partenaire</span>
+        <h2 class="display" style="font-size:clamp(2rem,5vw,3.6rem)"><span class="reveal-mask"><span>Ton entreprise</span></span><span class="reveal-mask"><span class="tint">rive gauche&nbsp;?</span></span></h2>
+        <p class="lead" data-reveal>Pour proposer un partenariat, appelle la salle au <span class="nw">{SALLE.phone}</span> ou passe au {SALLE.address.full}, à 200&nbsp;m du tram T1 Fer à Cheval.</p>
+        <div class="gong__cta" data-reveal>
+          <a class="btn btn--primary" data-magnetic href={`tel:${SALLE.phoneHref}`}><span>Appeler la salle</span></a>
+          <a class="btn" data-magnetic href="/contact/"><span>Venir à la salle</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"><!-- Repli HTML visible : site.js le remplace par le pied complet.
+       Sans JavaScript, visiteurs et robots reçoivent les mêmes liens réseau. -->
+    <nav class="maillage" aria-label="Le réseau Boxing Center">
+      <a href="/">Accueil</a>
+      <a href="/la-salle/">La salle</a>
+      <a href="/activites/">Activités</a>
+      <a href="/activites/boxe-anglaise/">Cours de boxe anglaise</a>
+      <a href="/activites/boxe-thai-k1/">Cours de boxe thaï et K1</a>
+      <a href="/activites/lady-punch/">Lady Punch, boxe pour femmes</a>
+      <a href="/activites/boxe-educative/">Boxe éducative pour enfants</a>
+      <a href="/activites/boxing-camp/">Boxing Camp</a>
+      <a href="/activites/hyrox-cross-training/">Hyrox et cross-training</a>
+      <a href="/coachs/">Coachs</a>
+      <a href="/galerie/">Galerie</a>
+      <a href="/plannings/">Planning</a>
+      <a href="/tarifs/">Tarifs</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://boxingcenter.fr/">Boxing Center — le groupe</a>
+      <a href="https://boutique.boxingcenter.fr/">La boutique Boxing Center</a>
+      <a href="https://boxe-toulouse.com/">Boxing Center Minimes</a>
+      <a href="https://boxing-center-portet.fr/">Boxing Center Portet-sur-Garonne</a>
+      <a href="https://clubmma.fr/">Boxing Center États-Unis</a>
+      <a href="https://mmatoulouse.com/">Boxing Center Ramonville</a>
+      <a href="https://www.instagram.com/boxingcentertoulouse/">Instagram Boxing Center</a>
+      <a href="https://www.facebook.com/BoxingCenterToulouse/">Facebook Boxing Center</a>
+      <a href="/partenaires/">Partenaires du club</a>
+      <a href="/mentions-legales/">Mentions légales</a>
+    </nav>
+  </div>
+
+  <a class="chatbot" href="tel:+33562244682" aria-label="Une question ? Appelle la salle Boxing Center Saint-Cyprien">
+    <span class="chatbot__icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><mask id="bc-m-st-cyprien" maskUnits="userSpaceOnUse"><rect width="24" height="24" fill="#fff"/><path d="M7.4 9.7 11.0 9.9 11.0 11.7 7.4 11.4Z" fill="#000"/><path d="M16.6 9.7 13.0 9.9 13.0 11.7 16.6 11.4Z" fill="#000"/><rect x="10.1" y="14.8" width="3.8" height="1.4" rx=".65" fill="#000"/></mask><path d="M3.6 8.4H2.1v4.2h1.5ZM20.4 8.4h1.5v4.2h-1.5Z" fill="currentColor"/><path d="M4.4 12.9a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" fill="currentColor"/><path d="M19.6 12.9a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" fill="currentColor"/><path d="M12 1.2C7 1.2 3.6 4.3 3.6 8.6v6c0 1.9 1 3.3 2.7 4.1l.9 3.1a.55.55 0 0 1 .8.63l3.6-2.2c.13.01.27.02.4.02 4.6 0 8.4-2.3 8.4-5.9v-6c0-4.3-3.4-7.4-8.4-7.4Z" fill="currentColor" mask="url(#bc-m-st-cyprien)"/></svg></span>
+    <span class="chatbot__label">Une question&nbsp;? Appelle la salle</span>
+  </a>
+
+  <script is:inline defer src="/assets/js/vendor.min.js?v=22"></script>
+  <script is:inline type="module" src="/assets/js/site.js?v=32"></script>
+  <script is:inline type="module" src="/assets/js/partenaires.js?v=1"></script>
+</body>
+</html>
