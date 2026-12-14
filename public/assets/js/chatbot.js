@@ -12,8 +12,9 @@
    Ce module la REMPLACE par un bouton qui ouvre le panneau. Script mort ou
    bloqué ⇒ la pastille d’origine appelle la salle. Rien ne régresse.
    ===================================================================== */
-import { QUICKS, fallbackAnswer, GENERIC } from "./chatbot-kb.js?v=24";
-import { SALLE } from "./data.js?v=32";
+import { QUICKS, fallbackAnswer, GENERIC } from "./chatbot-kb.js?v=25";
+import { SALLE } from "./data.js?v=33";
+import { noelActif } from "./noel.js?v=1";
 
 /* ---------------------------- constantes -------------------------- */
 const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
@@ -113,18 +114,24 @@ async function submitLead(payload) {
  *      bot recracherait des URL nues dans ses bulles.
  */
 const UTM_CAMPAGNE = "st-cyprien";
+/* Le marquage ne reconnaissait que l'ancien hôte (box-plus.vercel.app) : depuis
+   le passage de la boutique sur boutique.boxingcenter.fr, plus aucun bouton du
+   bot n'était marqué. Les deux hôtes le sont désormais. Jusqu'au 31/12/2026,
+   la campagne est noel-2026 et « st-cyprien » passe dans utm_content. */
 function tracke(href) {
-  if (!/^https?:\/\/box-plus\.vercel\.app/i.test(href || "")) return href;
+  if (!/^https?:\/\/(box-plus\.vercel\.app|boutique\.boxingcenter\.fr)/i.test(href || "")) return href;
   const [avant, ...reste] = href.split("#");
   const ancre = reste.join("#");
   const sep = avant.includes("?") ? "&" : "?";
-  const marque = `${avant}${sep}utm_source=chatbot&utm_medium=bouton&utm_campaign=${UTM_CAMPAGNE}`;
+  const campagne = noelActif() ? `noel-2026&utm_content=${UTM_CAMPAGNE}` : UTM_CAMPAGNE;
+  const marque = `${avant}${sep}utm_source=chatbot&utm_medium=bouton&utm_campaign=${campagne}`;
   return ancre ? `${marque}#${ancre}` : marque;
 }
 
 /* La pensée Portet émulée : clés fermées → vrais boutons sous les messages.
    Les href restent NUS ici — c’est la clé de comparaison de parseReply. */
 const ACTIONS = {
+  noel:        { label: "Offres de Noël · 149€ ou 99€", href: "https://boutique.boxingcenter.fr/offre-noel" },
   etudiant:    { label: "Étudiant · 36,99€ / 4 sem.", href: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines" },
   adulte:      { label: "Adulte · 44,99€ / 4 sem.", href: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines" },
   comptant:    { label: "Payer comptant · dès 150€", href: "https://boutique.boxingcenter.fr/abonnements#comptant" },
@@ -323,6 +330,8 @@ export function initChatbot() {
     chipsEl.innerHTML =
       /* 13/10/2026 : une entrée sans `label` est un fait à connaître, pas une suggestion —
          sans ce filtre, la première puce affichait « undefined » depuis le 30/08. */
+      /* Noël 2026 : la question des offres de Noël en tête, jusqu’au 31/12. */
+      (noelActif() ? `<button type="button" data-q="Quelles sont les offres de Noël ?">Offres de Noël</button>` : "") +
       QUICKS.filter((q) => q.label).slice(0, 5).map((q) =>`<button type="button" data-q="${esc(q.q)}">${esc(q.label)}</button>`).join("") +
       `<button type="button" class="scchat__chip--cta" data-callback>Être rappelé</button>`;
     chipsEl.hidden = false;
@@ -513,14 +522,17 @@ export function initChatbot() {
         "/contact/": ["Bonjour \u{1F44B} Tu cherches à nous joindre.", "11 rue Sainte-Lucie, à 200 m du tram T1 Fer à Cheval. Ou laisse-moi ton numéro."],
       };
       const _page = location.pathname.replace(/index\.html$/, "");
-      const [_b, _s] = ACCUEILS[_page] || ["Bonjour \u{1F44B} Je suis l’assistant de Boxing Center Saint-Cyprien.", "Les cours, les créneaux, les tarifs — dis-moi ce que tu cherches."];
+      let [_b, _s] = ACCUEILS[_page] || ["Bonjour \u{1F44B} Je suis l’assistant de Boxing Center Saint-Cyprien.", "Les cours, les créneaux, les tarifs — dis-moi ce que tu cherches."];
       await botSay(_b, 450);
       /* LES DEUX ABONNEMENTS SEULS A L'ACCUEIL, l'étudiant puis l'adulte.
            Le bouton « Je viens essayer · 10€ » était posé ici : l'essai
            était offert avant même que l'abonnement ait été proposé. Le
            10 € reste dans la grille tarifs et ne sort qu'après un refus —
            c'est le prompt serveur qui choisit ce moment-là, pas l'accueil. */
-        await botSay(_s, 620, resolveActions(["etudiant", "adulte"]));
+        /* Noël 2026 : sur les tarifs, la bulle dit l’offre du moment ; le bouton
+           de Noël passe devant l’étudiant et l’adulte jusqu’au 31/12. */
+        if (noelActif() && _page === "/tarifs/") _s = "Jusqu’au 31 décembre, Noël passe en premier : 149 € les 6 mois au lieu de 250 €, ou 99 € les 3 mois, badge compris. On regarde ensemble ?";
+        await botSay(_s, 620, resolveActions(noelActif() ? ["noel", "etudiant", "adulte"] : ["etudiant", "adulte"]));
       /* Le prenom en TROISIEME bulle, apres deux messages qui ont deja
          rendu service. `expectName` etait armee sans que la question soit
          posee : un mot unique etait lu comme un prenom alors que personne

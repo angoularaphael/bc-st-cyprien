@@ -106,3 +106,17 @@ test("borne le délai fournisseur et neutralise une valeur invalide", () => {
   assert.equal(providerTimeoutMs("999999"), 20000);
 });
 
+
+/* Noël 2026 : jusqu’au 31/12 23 h 59 (Paris), la réponse locale vend Noël d’abord ;
+   l’essai garde la sienne. */
+test("Noël passe devant dans la réponse locale, puis s’efface à l’heure", async () => {
+  const { noelActif } = await import("../public/assets/js/noel.js");
+  const { localChatReply } = await import("../api/_lib/chat-fallback.js");
+  assert.equal(noelActif(Date.parse("2026-12-31T23:59:58+01:00")), true);
+  assert.equal(noelActif(Date.parse("2027-01-01T00:00:00+01:00")), false);
+  if (!noelActif()) return;
+  const r = localChatReply("Vous avez une offre pour Noël ?");
+  assert.match(r, /149 €[\s\S]*250 €[\s\S]*99 €[\s\S]*150 €/);
+  assert.match(r, /\[boutons: noel, etudiant, adulte\]/);
+  assert.match(localChatReply("C’est combien l’abonnement ?"), /^En ce moment, le meilleur prix, c’est Noël[\s\S]*36,99€[\s\S]*44,99€/);
+});

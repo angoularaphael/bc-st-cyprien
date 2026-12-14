@@ -19,7 +19,9 @@
    regarde ne doit pas faire tourner un GPU. Et en `prefers-reduced-motion`
    il n’y a plus de tour du tout — l’offre est échangée, point.
    ===================================================================== */
-import { ROULETTE } from "./data.js?v=32";
+import { ROULETTE } from "./data.js?v=33";
+/* Noël 2026 : le cadran ouvre sur les deux offres de Noël jusqu’au 31/12. */
+import { offresCadran } from "./noel.js?v=1";
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -32,7 +34,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g,
 /* Les offres réellement affichables : un prix et un nom, sinon la case
    est vide et une case vide sur une roulette, ça se voit. */
 function offers() {
-  return (Array.isArray(ROULETTE) ? ROULETTE : [])
+  return offresCadran((Array.isArray(ROULETTE) ? ROULETTE : [])
     .filter((o) => o && o.price && o.name)
     .map((o) => ({
       price: String(o.price),
@@ -40,8 +42,14 @@ function offers() {
       detail: String(o.detail || ""),
       href: String(o.href || "#"),
       cta: String(o.cta || "Voir l’offre"),
-    }));
+    })));
 }
+
+/* Le détail d'une case : le prix d'habitude barré devant, pour une offre de
+   Noël (le lecteur d'écran entend « au lieu de »), le texte seul sinon. */
+const detailHTML = (o) => (o.barre
+  ? `<s aria-hidden="true">${esc(o.barre)}</s><span class="sr-only">au lieu de ${esc(o.barre)}</span> · ${esc(o.detail)}`
+  : esc(o.detail));
 
 /* LE GROS CHIFFRE. « 36,99€ » s’écrit 36 en grand et « €99 » en petit,
    collé : l’œil lit 36, le prix reste exact. Le doublon .sr-only du lien
@@ -74,11 +82,11 @@ function build(list, inline) {
      accessible sert à quelque chose. Sur la forme intégrée (<div>), un
      aria-label serait purement décoratif — les lecteurs d’écran
      l’ignorent sur un conteneur générique. Le lien s’y décrit seul. */
-  if (!inline) el.setAttribute("aria-label", "Les abonnements sans engagement");
+  if (!inline) el.setAttribute("aria-label", list[0].noel ? "Les offres de Noël, puis les abonnements sans engagement" : "Les abonnements sans engagement");
   const first = list[0];
   el.innerHTML = `
     <a class="rdial__link" href="${esc(first.href)}">
-      <span class="rdial__flag">Sans engagement</span>
+      <span class="rdial__flag">${first.noel ? "Offres de Noël" : "Sans engagement"}</span>
       <span class="rdial__stage" aria-hidden="true">
         <span class="rdial__bezel"></span>
         <span class="rdial__ticks"></span>
@@ -93,7 +101,7 @@ function build(list, inline) {
              seul chiffre qui compte. .sr-only vient de base.css. -->
         <span class="sr-only rdial__sr">${esc(priceSpoken(first.price))}</span>
         <b class="rdial__name">${esc(first.name)}</b>
-        <span class="rdial__detail">${esc(first.detail)}</span>
+        <span class="rdial__detail">${detailHTML(first)}</span>
         <span class="rdial__go">${esc(first.cta)} <i aria-hidden="true">→</i></span>
       </span>
       <span class="rdial__ticker">${tickerHTML(list)}</span>
@@ -109,6 +117,7 @@ function arm(el, list) {
   const name = el.querySelector(".rdial__name");
   const detail = el.querySelector(".rdial__detail");
   const go = el.querySelector(".rdial__go");
+  const flag = el.querySelector(".rdial__flag");
   let i = 0, timer = null, visible = true;
 
   const land = (n) => {
@@ -116,10 +125,12 @@ function arm(el, list) {
     price.innerHTML = priceHTML(o.price);
     priceSr.textContent = priceSpoken(o.price);
     name.textContent = o.name;
-    detail.textContent = o.detail;
+    detail.innerHTML = detailHTML(o);
     go.firstChild.nodeValue = o.cta + " ";
     link.setAttribute("href", o.href);
     el.dataset.offer = String(n);
+    el.dataset.noelOffre = o.noel ? "1" : "0";
+    if (flag) flag.textContent = o.noel ? "Offres de Noël" : "Sans engagement";
   };
 
   const tour = () => {
@@ -154,7 +165,7 @@ function arm(el, list) {
 
 export function mountRoulette() {
   const list = offers();
-  if (!list.length) return;
+  if (!list.length) return null;
 
   /* 1. LES CADRANS INTÉGRÉS — un par ancre `[data-roulette]`. */
   const ancres = document.querySelectorAll("[data-roulette]:not([data-roulette-mounted])");
@@ -171,7 +182,7 @@ export function mountRoulette() {
         cadran intégré est à l’écran : deux fois la même offre au même
         moment, c’est une de trop. Il s’efface aussi sur le héros (on ne
         coupe pas une première impression) et sur le pied de page. */
-  if (document.querySelector("aside.rdial")) return;
+  if (document.querySelector("aside.rdial")) return document.querySelector("aside.rdial");
   const dial = build(list, false);
   document.body.appendChild(dial);
   arm(dial, list);
@@ -206,4 +217,5 @@ export function mountRoulette() {
   } else {
     pastHero = true; sync();
   }
+  return dial;
 }

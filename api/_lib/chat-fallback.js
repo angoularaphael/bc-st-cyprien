@@ -7,6 +7,11 @@
    zéro ou qu'un fournisseur est momentanément indisponible.
    ===================================================================== */
 import { liveFacts } from "./salle.js";
+/* Noël 2026 : la base locale passe Noël en premier, jusqu’au 31/12 23 h 59. */
+import { noelActif } from "../../public/assets/js/noel.js";
+const NOEL_RE = /noel|cadeau|offrir|sapin|fetes|promo|reduc|6 mois|six mois|3 mois|trois mois|\b149\b|\b99\b/;
+const NOEL = "Jusqu’au 31 décembre, Noël passe devant : 6 mois à 149 € au lieu de 250 €, ou 3 mois à 99 € au lieu de 150 €, badge et frais d’inscription compris, plus rien à payer ensuite. Carte en une fois ou en 3x sans frais, ou PayPal ; et ça s’offre, au nom de la personne. [boutons: noel, etudiant, adulte]";
+const NOEL_PRIX = "En ce moment, le meilleur prix, c’est Noël : 149 € les 6 mois (250 € d’habitude) ou 99 € les 3 mois (150 €), badge et inscription compris, jusqu’au 31 décembre. Sans engagement ensuite : 36,99€ les 4 semaines en étudiant, carte requise, 44,99€ en adulte. [boutons: noel, etudiant, adulte]";
 
 const normalise = (value) =>
   String(value || "")
@@ -35,6 +40,7 @@ export function localChatReply(message) {
   const f = liveFacts();
   if (EN.test(q) && !/\b(le|la|les|des|est|vous|tu|je|pour|combien|quel|cours|bonjour|salut)\b/.test(q)) return englishReply(q, f);
 
+  if (noelActif() && NOEL_RE.test(q)) return NOEL;
   if (/horaire|ouvert|ferme|heure|dimanche|samedi|soir|midi/.test(q)) {
     return `${f.horaires} [boutons: planning, contact]`;
   }
@@ -45,6 +51,7 @@ export function localChatReply(message) {
     return `${f.adresse}. ${f.acces} [boutons: contact, salle]`;
   }
   if (/tarif|prix|combien|abonn|offre|promo|etudiant|comptant|paiement|payer/.test(q)) {
+    if (noelActif()) return NOEL_PRIX;
     return `${OFFRES} [boutons: etudiant, adulte, tarifs]`;
   }
   if (/essai|tester|essayer|premiere seance|debuter|debutant|commencer/.test(q)) {

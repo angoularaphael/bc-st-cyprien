@@ -1,4 +1,9 @@
 ---
+import NoelTete from "../components/NoelTete.astro";
+import NoelBandeau from "../components/NoelBandeau.astro";
+import NoelAccueil from "../components/NoelAccueil.astro";
+import { noelActif, lienNoel, BOUTON_NOEL, OFFRES_NOEL, INCLUS, prixNoel, compte } from "../../public/assets/js/noel.js";
+const noel = noelActif();
 import { AUTEUR_PRINCIPAL } from "../../api/_lib/auteurs.js";
 import { SCHEDULE, SEMAINE, HOME_FAQ, REVIEWS, NETWORK } from "../../public/assets/js/data.js";
 const FAQ_LD = JSON.stringify({
@@ -314,10 +319,12 @@ const FAQ_LD = JSON.stringify({
   <script is:inline>document.documentElement.classList.add('fx');</script>
   <!-- Les questions d’accueil en FAQPage, générées depuis HOME_FAQ — le même tableau que la FAQ visible. -->
   <script is:inline type="application/ld+json" set:html={FAQ_LD}></script>
+  <NoelTete />
 </head>
 
 <body data-page="home">
   <a class="sr-only" href="#main">Aller au contenu</a>
+  <NoelBandeau />
   <div id="nav"></div>
   <div id="drawer"></div>
 
@@ -355,7 +362,9 @@ const FAQ_LD = JSON.stringify({
 
         <p class="hero__sub" data-reveal>Boxe anglaise, K1, Muay Thaï, cross-training et préparation physique.<br />Un club ouvert 6 j/7, pour tous les niveaux.</p>
 
+        <NoelAccueil />
         <div class="hero__cta" data-reveal>
+          {noel && <a class="btn btn--noel" data-noel-seul href={lienNoel("encart", "accueil")}><span>{BOUTON_NOEL}</span></a>}
           <a class="btn btn--primary" href="#abonnement"><span>Voir les abonnements</span></a>
           <a class="btn" href="/activites/"><span>Découvrir les cours</span></a>
         </div>
@@ -466,22 +475,30 @@ const FAQ_LD = JSON.stringify({
         <div class="essai essai--abos" data-reveal>
           <div class="essai__spot" aria-hidden="true"></div>
           <div class="essai__body">
-            <span class="eyebrow">Sans engagement</span>
+            <span class="eyebrow">{noel ? "Noël d’abord, puis sans engagement" : "Sans engagement"}</span>
             <h2 class="display essai__title"><span class="reveal-mask"><span>Toutes les quatre semaines,</span></span><span class="reveal-mask"><span class="tint">et tu arrêtes quand tu veux.</span></span></h2>
             <p class="lead essai__lead">Les cours à volonté, la salle ouverte de 10h à 21h30, et les quatre autres clubs du réseau avec. Tu paies la première période par carte, on prélève ensuite ; le badge, 34,99€, est débité quelques jours après.</p>
           </div>
           <ul class="essai__cta abos">
+            {noel && OFFRES_NOEL.map((o) => (
+              <li class="abo abo--noel" data-noel-seul>
+                <span class="abo__qui">Noël · {o.duree}</span>
+                <Fragment set:html={prixNoel(o)} />
+                <span class="abo__s">badge et inscription inclus · réglé une fois</span>
+                <a class="btn btn--noel" data-magnetic href={lienNoel("piege", "accueil-" + o.cle)}><span>{BOUTON_NOEL}</span></a>
+              </li>
+            ))}
             <li class="abo">
               <span class="abo__qui">Étudiant</span>
               <span class="abo__prix"><span class="sr-only">36,99 € toutes les 4 semaines</span><b aria-hidden="true">36</b><i aria-hidden="true">€99</i></span>
               <span class="abo__s">carte étudiante requise · par 4 semaines</span>
-              <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines"><span>Je m’inscris en étudiant</span></a>
+              <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Je m’inscris en étudiant</span></a>
             </li>
             <li class="abo">
               <span class="abo__qui">Adulte</span>
               <span class="abo__prix"><span class="sr-only">44,99 € toutes les 4 semaines</span><b aria-hidden="true">44</b><i aria-hidden="true">€99</i></span>
               <span class="abo__s">par 4 semaines · renouvelable</span>
-              <a class="btn" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines"><span>Je m’inscris</span></a>
+              <a class="btn" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Je m’inscris</span></a>
             </li>
           </ul>
         </div>
@@ -566,7 +583,7 @@ const FAQ_LD = JSON.stringify({
         <h2 class="display" style="font-size:clamp(2.2rem,5vw,4rem)"><span class="reveal-mask"><span>Choisis ton cours —</span></span><span class="reveal-mask"><span class="tint">viens essayer.</span></span></h2>
         <p class="lead" data-reveal>Première séance à 10 €, toutes disciplines, gants prêtés, sans engagement. Tu viens comme tu es : 11 rue Sainte-Lucie, à 200 m du tram T1 Fer à Cheval.</p>
         <div class="gong__cta" data-reveal>
-          <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/seance-essai"><span>Réserver ma 1<sup>re</sup> séance</span></a>
+          <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/seance-essai?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Réserver ma 1<sup>re</sup> séance</span></a>
           <a class="btn" data-magnetic href="tel:+33562244682"><span>05 62 24 46 82</span></a>
         </div>
       </div>
@@ -592,7 +609,7 @@ const FAQ_LD = JSON.stringify({
       <a href="/tarifs/">Tarifs</a>
       <a href="/contact/">Contact</a>
       <a href="https://boxingcenter.fr/">Boxing Center — le groupe</a>
-      <a href="https://boutique.boxingcenter.fr/">La boutique Boxing Center</a>
+      <a href="https://boutique.boxingcenter.fr/?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026">La boutique Boxing Center</a>
       <a href="https://boxe-toulouse.com/">Boxing Center Minimes</a>
       <a href="https://boxing-center-portet.fr/">Boxing Center Portet-sur-Garonne</a>
       <a href="https://clubmma.fr/">Boxing Center États-Unis</a>
@@ -613,7 +630,7 @@ const FAQ_LD = JSON.stringify({
   <!-- Libs d’animation, auto-hébergées et regroupées (gsap + ScrollTrigger + Lenis) :
        une seule requête same-origin au lieu de trois vers un CDN tiers. -->
   <script is:inline defer src="/assets/js/vendor.min.js?v=22"></script>
-  <script is:inline type="module" src="/assets/js/site.js?v=32"></script>
-  <script is:inline type="module" src="/assets/js/home.js?v=29"></script>
+  <script is:inline type="module" src="/assets/js/site.js?v=33"></script>
+  <script is:inline type="module" src="/assets/js/home.js?v=30"></script>
 </body>
 </html>

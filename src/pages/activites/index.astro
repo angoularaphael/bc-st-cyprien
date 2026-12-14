@@ -1,4 +1,9 @@
 ---
+import NoelTete from "../../components/NoelTete.astro";
+import NoelBandeau from "../../components/NoelBandeau.astro";
+import NoelEncart from "../../components/NoelEncart.astro";
+import { noelActif, lienNoel, BOUTON_NOEL, OFFRES_NOEL, INCLUS, prixNoel, compte } from "../../../public/assets/js/noel.js";
+const noel = noelActif();
 import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
 ---
 <!doctype html>
@@ -400,10 +405,12 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
   </script>
 
   <script is:inline>document.documentElement.classList.add('fx');</script>
+  <NoelTete />
 </head>
 
 <body data-page="activites">
   <a class="sr-only" href="#main">Aller au contenu</a>
+  <NoelBandeau />
   <div id="nav"></div>
   <div id="drawer"></div>
 
@@ -418,6 +425,11 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
         <p class="phero__note">Vous débutez ? Aucun problème. Dites-le au coach du créneau, il vous prend en charge. Les gants sont prêtés.</p>
       </div>
     </header>
+
+    <NoelEncart
+      titre="Sept disciplines, six mois, 149 €."
+      texte="Anglaise, thaï et K1, grappling, Hyrox, Lady Punch : jusqu’au 31 décembre, l’offre de Noël t’ouvre tous les cours de cette page, et ceux des quatre autres salles du réseau, réglés en une seule fois."
+      contenu="activites" />
 
     <section class="section" aria-label="Les cours encadrés">
       <div class="wrap">
@@ -619,8 +631,22 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
     <section class="offres" aria-label="Les offres">
       <span class="gong__mark offres__mark" aria-hidden="true"><b>Boxing Center</b><i>Saint-Cyprien</i></span>
       <div class="wrap offres__grid">
-        <article class="offre offre--phare" data-act data-dir="n">          <span class="offre__flag">Carte étudiante requise</span>          <div class="offre__head">            <span class="offre__disc"><span class="sr-only">36,99 € toutes les 4 semaines</span><b aria-hidden="true">36<small>€99</small></b><i aria-hidden="true">4 semaines</i></span>            <div>              <h3 class="offre__n">L’abonnement Étudiant</h3>              <p class="offre__s">36,99€ toutes les 4 semaines, sur justificatif</p>            </div>          </div>          <ul class="offre__l">            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cours illimités, toutes les disciplines adultes</span></li>            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Accès libre de 10h à 21h30 dans les 5 salles</span></li>            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sans engagement · badge d’accès 34,99€</span></li>          </ul>          <a class="btn btn--primary offre__cta" href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines"><span>Je m’inscris en étudiant</span></a>        </article>
-        <article class="offre" data-act data-dir="n">          <span class="offre__flag">Sans engagement</span>          <div class="offre__head">            <span class="offre__disc"><span class="sr-only">44,99 € toutes les 4 semaines</span><b aria-hidden="true">44<small>€99</small></b><i aria-hidden="true">4 semaines</i></span>            <div>              <h3 class="offre__n">L’abonnement Adulte</h3>              <p class="offre__s">44,99€ toutes les 4 semaines, renouvelable</p>            </div>          </div>          <ul class="offre__l">            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cours illimités, de l’anglaise au grappling</span></li>            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les 5 clubs du réseau, de 10h à 21h30</span></li>            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1re échéance par carte, puis prélèvement</span></li>          </ul>          <a class="btn  offre__cta" href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines"><span>Je m’inscris</span></a>        </article>
+        {noel && OFFRES_NOEL.map((o) => (
+          <article class="offre offre--noel" data-noel-seul data-act data-dir="n">
+            <span class="offre__flag">Noël · jusqu’au 31/12</span>
+            <div class="offre__head">
+              <Fragment set:html={prixNoel(o)} />
+              <div>
+                <h3 class="offre__n">Noël, {o.duree}</h3>
+                <p class="offre__s">{o.eco}</p>
+              </div>
+            </div>
+            <p class="offre__s">{INCLUS} · rien ne se prélève ensuite</p>
+            <a class="btn btn--noel offre__cta" href={lienNoel("piege", "activites-" + o.cle)}><span>{BOUTON_NOEL}</span></a>
+          </article>
+        ))}
+        <article class="offre offre--phare" data-act data-dir="n">          <span class="offre__flag">Carte étudiante requise</span>          <div class="offre__head">            <span class="offre__disc"><span class="sr-only">36,99 € toutes les 4 semaines</span><b aria-hidden="true">36<small>€99</small></b><i aria-hidden="true">4 semaines</i></span>            <div>              <h3 class="offre__n">L’abonnement Étudiant</h3>              <p class="offre__s">36,99€ toutes les 4 semaines, sur justificatif</p>            </div>          </div>          <ul class="offre__l">            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cours illimités, toutes les disciplines adultes</span></li>            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Accès libre de 10h à 21h30 dans les 5 salles</span></li>            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sans engagement · badge d’accès 34,99€</span></li>          </ul>          <a class="btn btn--primary offre__cta" href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Je m’inscris en étudiant</span></a>        </article>
+        <article class="offre" data-act data-dir="n">          <span class="offre__flag">Sans engagement</span>          <div class="offre__head">            <span class="offre__disc"><span class="sr-only">44,99 € toutes les 4 semaines</span><b aria-hidden="true">44<small>€99</small></b><i aria-hidden="true">4 semaines</i></span>            <div>              <h3 class="offre__n">L’abonnement Adulte</h3>              <p class="offre__s">44,99€ toutes les 4 semaines, renouvelable</p>            </div>          </div>          <ul class="offre__l">            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cours illimités, de l’anglaise au grappling</span></li>            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les 5 clubs du réseau, de 10h à 21h30</span></li>            <li><svg class="offre__c" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1re échéance par carte, puis prélèvement</span></li>          </ul>          <a class="btn  offre__cta" href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Je m’inscris</span></a>        </article>
       </div>
 
       <ul class="rassure" data-act data-dir="n">
@@ -638,7 +664,7 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
         <h2 class="display">Vous ne savez pas par où commencer ?</h2>
         <p class="lead">Venez découvrir la salle et échangez avec l’équipe. On vous orientera vers le bon créneau.</p>
         <div class="gong__cta">
-          <a class="btn btn--primary" href="https://boutique.boxingcenter.fr/seance-essai"><span>Faire un essai</span></a>
+          <a class="btn btn--primary" href="https://boutique.boxingcenter.fr/seance-essai?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Faire un essai</span></a>
           <a class="btn" href="/plannings/"><span>Voir le planning</span></a>
         </div>
       </div>
@@ -663,7 +689,7 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
       <a href="/tarifs/">Tarifs</a>
       <a href="/contact/">Contact</a>
       <a href="https://boxingcenter.fr/">Boxing Center — le groupe</a>
-      <a href="https://boutique.boxingcenter.fr/">La boutique Boxing Center</a>
+      <a href="https://boutique.boxingcenter.fr/?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026">La boutique Boxing Center</a>
       <a href="https://boxe-toulouse.com/">Boxing Center Minimes</a>
       <a href="https://boxing-center-portet.fr/">Boxing Center Portet-sur-Garonne</a>
       <a href="https://clubmma.fr/">Boxing Center États-Unis</a>
@@ -684,7 +710,7 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
   <!-- Libs d’animation, auto-hébergées et regroupées (gsap + ScrollTrigger + Lenis) :
        une seule requête same-origin au lieu de trois vers un CDN tiers. -->
   <script is:inline defer src="/assets/js/vendor.min.js?v=22"></script>
-  <script is:inline type="module" src="/assets/js/site.js?v=32"></script>
+  <script is:inline type="module" src="/assets/js/site.js?v=33"></script>
   <script is:inline type="module" src="/assets/js/activites.js?v=25"></script>
 </body>
 </html>

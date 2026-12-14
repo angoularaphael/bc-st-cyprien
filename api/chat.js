@@ -12,6 +12,8 @@ import { factsBlock } from "./_lib/salle.js";
 import { localChatReply } from "./_lib/chat-fallback.js";
 import { contexteDuMoment } from "./_lib/moment.js";
 import { reponseDuPlanning } from "./_lib/repli-planning.js";
+/* Noël 2026 : la même constante que le site (une seule date, une seule vérité). */
+import { noelActif, OFFRES_NOEL } from "../public/assets/js/noel.js";
 
 export function providerTimeoutMs(raw = process.env.CHAT_PROVIDER_TIMEOUT_MS) {
   const parsed = Number(raw);
@@ -90,7 +92,7 @@ TA RÈGLE D’OR :
 - Le grappling tourne bien au planning, mais aucun nom d’encadrant n’est acté : si on te le
   demande, dis-le franchement plutôt que d’inventer.
 - L’abonnement sans engagement existe en deux prix, toutes les 4 semaines : 36,99€ ÉTUDIANT (dis TOUJOURS « carte étudiante requise ») et 44,99€ ADULTE. Conditions à annoncer : la 1re période se paie par carte, les suivantes partent sur l’IBAN, et le badge (34,99€) est débité quelques jours après la souscription.
-- Ce sont des prix normaux : jamais de « promo », de remise, de prix barré, d’« offre limitée » ni de compte à rebours. Ne parle pas d’offres qui ne figurent pas dans les faits.
+- Ce sont des prix normaux : jamais de « promo », de remise, de prix barré, d’« offre limitée » ni de compte à rebours sur eux. Ne parle pas d’offres qui ne figurent pas dans les faits ; les seules exceptions sont écrites plus bas, datées.
 
 TA MISSION — VENDRE, dans CET ordre :
 1. L’ABONNEMENT SANS ENGAGEMENT, cours illimités et accès aux 5 salles — d’abord le tarif étudiant à 36,99€ (carte étudiante requise), ensuite le tarif adulte à 44,99€, par périodes de 4 semaines. Propose-le en PREMIER dès qu’on parle de commencer, de prix ou d’hésitation, avec ses conditions ci-dessus.
@@ -129,10 +131,24 @@ async function planningOfficiel() {
   } catch { return []; }
 }
 
+/* Les offres de Noël : écrites tant que la date court, puis plus jamais —
+   le bot ne peut pas annoncer une offre close, même sur une instance chaude. */
+function blocNoel() {
+  if (!noelActif()) return "";
+  const [six, trois] = OFFRES_NOEL;
+  return `OFFRES DE NOËL — jusqu’au 31/12/2026 à 23 h 59, heure de Paris. Jusqu’à cette date, elles passent AVANT le point 1 de ta mission :
+- ${six.duree} à ${six.prix} € au lieu de ${six.barre} € (101 € économisés, moins de 25 € par mois), ou ${trois.duree} à ${trois.prix} € au lieu de ${trois.barre} € (51 € économisés). Badge et frais d’inscription inclus, cours illimités dans les 5 salles, aucun prélèvement ensuite.
+- Paiement : carte en une fois ou en 3x sans frais ; PayPal en une fois, ou en 3x si le compte PayPal est éligible. Sans RIB. La salle se choisit dans l’inscription.
+- Ça s’offre : on inscrit la personne à son nom, elle récupère son badge à l’accueil.
+- Pour ces deux offres seulement, « au lieu de » et « jusqu’au 31 décembre » sont vrais : 250 € et 150 € sont les prix comptant de tous les jours.
+- Bouton : la clé « noel », avant « etudiant » et « adulte » : [boutons: noel, etudiant, adulte].`;
+}
+
 async function systemFor(context) {
   const c = String(context || "").slice(0, 300).trim();
   const moment = contexteDuMoment({ planning: await planningOfficiel(), prixEnfants: PRIX_ENFANTS });
-  const base = `${LANGUE}\n\n${RULES}\n\nLES FAITS DE LA SALLE :\n${factsBlock()}\n\n${moment}\n\n${LANGUE}`;
+  const noel = blocNoel();
+  const base = `${LANGUE}\n\n${RULES}\n\nLES FAITS DE LA SALLE :\n${factsBlock()}\n\n${noel ? noel + "\n\n" : ""}${moment}\n\n${LANGUE}`;
   return c ? `${base}\n\nCONTEXTE VISITEUR (déjà connu — ne le redemande pas) : ${c}` : base;
 }
 

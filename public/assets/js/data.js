@@ -161,17 +161,17 @@ export const LINKS = {
      boutique le 19/10/2026 : chaque bouton ouvre le formulaire de SA
      formule, sans détour par la liste. Sans UTM, comme les autres liens
      d'abonnement du site. */
-  etudiant: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines",
-  adulte: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines",
-  essai: "https://boutique.boxingcenter.fr/seance-essai",          // CTA principal de CHAQUE page (10€)
-  abos: "https://boutique.boxingcenter.fr/abonnements",
-  prelevement: "https://boutique.boxingcenter.fr/abonnements#prelevement", // les formules sans engagement
-  comptant: "https://boutique.boxingcenter.fr/abonnements#comptant",       // 3, 6 ou 12 mois réglés d'avance
-  enfants: "https://boutique.boxingcenter.fr/abonnements#enfants",
-  coachings: "https://boutique.boxingcenter.fr/coachings",
-  materiel: "https://boutique.boxingcenter.fr/materiel",
+  etudiant: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026",
+  adulte: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026",
+  essai: "https://boutique.boxingcenter.fr/seance-essai?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026",          // CTA principal de CHAQUE page (10€)
+  abos: "https://boutique.boxingcenter.fr/abonnements?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026",
+  prelevement: "https://boutique.boxingcenter.fr/abonnements?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026#prelevement", // les formules sans engagement
+  comptant: "https://boutique.boxingcenter.fr/abonnements?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026#comptant",       // 3, 6 ou 12 mois réglés d'avance
+  enfants: "https://boutique.boxingcenter.fr/abonnements?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026#enfants",
+  coachings: "https://boutique.boxingcenter.fr/coachings?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026",
+  materiel: "https://boutique.boxingcenter.fr/materiel?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026",
   // maillage de marque : la boutique du réseau a son propre domaine
-  boutique: "https://boutique.boxingcenter.fr/",
+  boutique: "https://boutique.boxingcenter.fr/?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026",
   groupe: "https://boxingcenter.fr/",
   facebook: "https://www.facebook.com/BoxingCenterToulouse/",
   instagram: "https://www.instagram.com/boxingcentertoulouse/",

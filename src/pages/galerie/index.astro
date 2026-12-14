@@ -1,4 +1,8 @@
 ---
+import NoelTete from "../../components/NoelTete.astro";
+import NoelBandeau from "../../components/NoelBandeau.astro";
+import { noelActif, lienNoel, BOUTON_NOEL, OFFRES_NOEL, INCLUS, prixNoel, compte } from "../../../public/assets/js/noel.js";
+const noel = noelActif();
 import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
 ---
 <!doctype html>
@@ -412,10 +416,12 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
   </script>
 
   <script is:inline>document.documentElement.classList.add('fx');</script>
+  <NoelTete />
 </head>
 
 <body data-page="galerie">
   <a class="sr-only" href="#main">Aller au contenu</a>
+  <NoelBandeau />
   <div id="nav"></div>
   <div id="drawer"></div>
 
@@ -492,7 +498,7 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
         <h2 class="display" style="font-size:clamp(2rem,5vw,3.6rem)"><span class="reveal-mask"><span>Viens l’entendre</span></span><span class="reveal-mask"><span class="tint">en vrai.</span></span></h2>
         <p class="lead" data-reveal>Le bruit des sacs ne tient pas dans une image. Dix euros pour l’entendre pour de vrai.</p>
         <div class="gong__cta" data-reveal>
-          <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines"><span>Étudiant · 36,99€</span></a><a class="btn" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines"><span>Adulte · 44,99€</span></a><a class="btn btn--ghost" data-magnetic href="https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=cta&utm_campaign=st-cyprien"><span>Essayer une séance · 10€</span></a>
+          {noel && <a class="btn btn--noel" data-noel-seul data-magnetic href={lienNoel("piege", "gong-galerie")}><span>{BOUTON_NOEL}</span></a>}<a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Étudiant · 36,99€</span></a><a class="btn" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Adulte · 44,99€</span></a><a class="btn btn--ghost" data-magnetic href="https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=st-cyprien"><span>Essayer une séance · 10€</span></a>
           <a class="btn" data-magnetic href="/la-salle/"><span>Visiter la salle</span></a>
         </div>
       </div>
@@ -518,7 +524,7 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
       <a href="/tarifs/">Tarifs</a>
       <a href="/contact/">Contact</a>
       <a href="https://boxingcenter.fr/">Boxing Center — le groupe</a>
-      <a href="https://boutique.boxingcenter.fr/">La boutique Boxing Center</a>
+      <a href="https://boutique.boxingcenter.fr/?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026">La boutique Boxing Center</a>
       <a href="https://boxe-toulouse.com/">Boxing Center Minimes</a>
       <a href="https://boxing-center-portet.fr/">Boxing Center Portet-sur-Garonne</a>
       <a href="https://clubmma.fr/">Boxing Center États-Unis</a>
@@ -539,7 +545,7 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
   <!-- Libs d’animation, auto-hébergées et regroupées (gsap + ScrollTrigger + Lenis) :
        une seule requête same-origin au lieu de trois vers un CDN tiers. -->
   <script is:inline defer src="/assets/js/vendor.min.js?v=22"></script>
-  <script is:inline type="module" src="/assets/js/site.js?v=32"></script>
-  <script is:inline type="module" src="/assets/js/galerie.js?v=26"></script>
+  <script is:inline type="module" src="/assets/js/site.js?v=33"></script>
+  <script is:inline type="module" src="/assets/js/galerie.js?v=27"></script>
 </body>
 </html>

@@ -4,9 +4,12 @@
    Same proven engine as the other salles, with the showroom’s restraint:
    no custom cursor, no grain — precision instead of texture.
    ===================================================================== */
-import { NAV, LINKS, SALLE, NETWORK, DISCIPLINES, picture, pictureEl } from "./data.js?v=32";
+import { NAV, LINKS, SALLE, NETWORK, DISCIPLINES, picture, pictureEl } from "./data.js?v=33";
 
-import { mountRoulette } from "./roulette.js?v=26";
+import { mountRoulette } from "./roulette.js?v=27";
+/* Noël 2026 : la barre, le menu et le panneau lisent leurs offres ici ;
+   après le 31/12 à 23 h 59, ces fonctions rendent le site d'avant. */
+import { boutonNav, monterNoel } from "./noel.js?v=1";
 /* ------------------------- MAILLAGE DE MARQUE ---------------------- *
  * Le réseau propriétaire est un maillage VOULU : les liens sortants vers
  * boxingcenter.fr, la boutique et les salles sœurs partent en target=_blank
@@ -37,7 +40,7 @@ function mountNav() {
   const principales = NAV.filter((n) => n.top !== false);
   const links = principales.map(
     (n) => `<a href="${n.href}"${n.href === path ? ' aria-current="page"' : ""}>${n.label}</a>`
-  ).join("");
+  ).join("") + boutonNav("barre");
   document.getElementById("nav").innerHTML = `
     <nav class="nav" id="site-nav" aria-label="Navigation principale">
       <a class="nav__brand" href="/" aria-label="Boxing Center Saint-Cyprien — accueil">
@@ -69,6 +72,7 @@ function mountNav() {
       </div>
       <nav class="menu__nav" aria-label="Menu">${menuLinks}</nav>
       <div class="menu__foot">
+        ${boutonNav("menu")}
         <a class="btn btn--primary" data-magnetic href="${LINKS.essai}"><span>Réserver l’essai · 10€</span></a>
         <div class="menu__ext">
           ${ext(LINKS.groupe, "Le réseau Boxing Center")}
@@ -117,6 +121,7 @@ function mountNav() {
       nav.classList.toggle("is-scrolled", y > 60);
       if (y > last && y > 380 && !menu.classList.contains("is-open")) nav.classList.add("is-hidden");
       else nav.classList.remove("is-hidden");
+      document.documentElement.classList.toggle("nav-cachee", nav.classList.contains("is-hidden"));
       last = y;
     },
   });
@@ -528,7 +533,7 @@ function armChatbot() {
   const pill = document.querySelector("a.chatbot");
   if (!pill) return;
   let load = null;
-  const warm = () => (load ||= import("./chatbot.js?v=26"));
+  const warm = () => (load ||= import("./chatbot.js?v=27"));
   ["pointerenter", "focus", "touchstart"].forEach((ev) =>
     pill.addEventListener(ev, warm, { once: true, passive: true })
   );
@@ -581,7 +586,9 @@ function presentationAssistant() {
   if (location.pathname.indexOf("/seance-offerte") === 0) return;
 
   let fait = false, bulle = null;
-  const dejaLa = () => !!document.querySelector('[class*="chat__panel"], [class*="chat-panel"], #bcr-panel, #scchat-panel');
+  /* Noël 2026 : le panneau des offres de Noël passe avant la présentation de
+     l'assistant ; une visite n'a jamais les deux. */
+  const dejaLa = () => !!document.querySelector('[class*="chat__panel"], [class*="chat-panel"], #bcr-panel, #scchat-panel, dialog.noel-pop') || document.documentElement.classList.contains("noel-pop-vu");
   const congedier = () => { if (bulle) { bulle.remove(); bulle = null; } };
   const ouvrir = () => pastille.click();
 
@@ -665,7 +672,7 @@ wireAnchors();
 /* Le cadran des offres — APRÈS mountFooter() : le flottant observe
    #footer pour s’effacer en bas de page, et il faut donc que le pied
    existe. Le module rappelle reveal() lui-même sur ce qu’il pose. */
-mountRoulette();
+monterNoel({ cadran: mountRoulette() });
 /* Le dévoilement des photos — APRÈS mountRoulette() : les cadrans posent
    eux aussi du markup, et l'observateur ne passe qu'une fois. Les pages
    qui injectent des images plus tard rappellent BC.revealPhotos(). */

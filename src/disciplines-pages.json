@@ -95,8 +95,8 @@
       "sourcesIntro": "Chaque horaire et chaque durée de cette page sont lus sur l’affiche officielle de la saison 2026–2027.",
       "sourcesPlus": [
         { "label": "FFBoxe, fédération de boxe anglaise", "url": "https://www.ffboxe.com/" },
-        { "label": "Règlement intérieur Boxing Center", "url": "https://boutique.boxingcenter.fr/reglement-interieur" },
-        { "label": "Le matériel de la boutique", "url": "https://boutique.boxingcenter.fr/materiel" }
+        { "label": "Règlement intérieur Boxing Center", "url": "https://boutique.boxingcenter.fr/reglement-interieur?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026" },
+        { "label": "Le matériel de la boutique", "url": "https://boutique.boxingcenter.fr/materiel?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026" }
       ],
       "fin": {
         "titre": ["Ton premier jab,", "un soir à 20h00."],
@@ -197,7 +197,7 @@
       "sourcesIntro": "Les {n} horaires de pieds-poings et leurs durées viennent de l’affiche officielle du planning 2026–2027.",
       "sourcesPlus": [
         { "label": "FFKMDA, kick boxing et muay thaï", "url": "https://www.ffkmda.com/" },
-        { "label": "Règlement intérieur Boxing Center", "url": "https://boutique.boxingcenter.fr/reglement-interieur" }
+        { "label": "Règlement intérieur Boxing Center", "url": "https://boutique.boxingcenter.fr/reglement-interieur?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026" }
       ],
       "fin": {
         "titre": ["Lève la jambe", "un mardi à 20h00."],
@@ -375,7 +375,7 @@
       },
       "tarifs": {
         "titre": "L’inscription à l’année.",
-        "texte": "L’école coûte {ecole} pour l’année, t-shirt du club compris, et le Baby Boxe des 3–6 ans {baby}. Une séance d’essai à {essai} permet de découvrir le cours avant de s’engager. [Inscrire mon enfant sur la boutique du club](https://boutique.boxingcenter.fr/abonnements#enfants)."
+        "texte": "L’école coûte {ecole} pour l’année, t-shirt du club compris, et le Baby Boxe des 3–6 ans {baby}. Une séance d’essai à {essai} permet de découvrir le cours avant de s’engager. [Inscrire mon enfant sur la boutique du club](https://boutique.boxingcenter.fr/abonnements?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026#enfants)."
       },
       "venir": {
         "titre": "L’après-midi, rive gauche.",
@@ -392,7 +392,7 @@
       "sourcesIntro": "Les paliers, les âges et les horaires de l’école viennent de l’affiche officielle 2026–2027 ; les prix, de la boutique du club.",
       "sourcesPlus": [
         { "label": "FFBoxe, boxe éducative", "url": "https://www.ffboxe.com/" },
-        { "label": "Inscriptions enfants, boutique du club", "url": "https://boutique.boxingcenter.fr/abonnements#enfants" }
+        { "label": "Inscriptions enfants, boutique du club", "url": "https://boutique.boxingcenter.fr/abonnements?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026#enfants" }
       ],
       "fin": {
         "titre": ["Le premier cours,", "un samedi après-midi."],

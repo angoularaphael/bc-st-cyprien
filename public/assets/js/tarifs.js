@@ -4,7 +4,8 @@
    école & compléments → essai → conditions → avis Google actuels → FAQ
    argent. Tout depuis data.js (jamais de prix en dur), tous les CTA → boutique.
    ===================================================================== */
-import { TARIFS, PROMOS, REVIEWS, LINKS, SALLE } from "./data.js?v=32";
+import { TARIFS, PROMOS, REVIEWS, LINKS, SALLE } from "./data.js?v=33";
+import { cartesNoel, prixNoel, lienNoel, BOUTON_NOEL, INCLUS } from "./noel.js?v=1";
 import { PRICING_FAQ } from "./data-tarifs.js?v=24";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -52,7 +53,16 @@ function renderPromos() {
       <a class="btn btn--primary" data-magnetic href="${o.href}"><span>${o.cta}</span></a>
     </article>`;
   };
-  el.innerHTML = card(PROMOS.etudiant, "Sur justificatif")
+  /* Noël 2026 : les deux offres de Noël ouvrent la rangée, jusqu’au 31/12. */
+  const noel = cartesNoel().map((c) => `
+    <article class="promo promo--duo promo--noel">
+      <div class="promo__tete"><span class="promo__flag">Noël</span></div>
+      <h3 class="promo__name">${c.nom}</h3>
+      <div class="promo__price">${prixNoel(c)}</div>
+      <p class="promo__detail">${c.accroche}. ${INCLUS}.</p>
+      <a class="btn btn--noel" data-magnetic href="${lienNoel("piege", "tarifs-" + c.cle)}"><span>${BOUTON_NOEL}</span></a>
+    </article>`).join("");
+  el.innerHTML = noel + card(PROMOS.etudiant, "Sur justificatif")
     + card(PROMOS.adulte, "Sans engagement")
     + (PROMOS.modalites ? `<p class="promos__note">${PROMOS.modalites}</p>` : "");
 }

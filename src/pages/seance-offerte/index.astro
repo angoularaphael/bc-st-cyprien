@@ -1,4 +1,8 @@
 ---
+import NoelTete from "../../components/NoelTete.astro";
+import NoelBandeau from "../../components/NoelBandeau.astro";
+import { noelActif, lienNoel, BOUTON_NOEL, OFFRES_NOEL, INCLUS, prixNoel, compte } from "../../../public/assets/js/noel.js";
+const noel = noelActif();
 ---
 <!doctype html>
 <html lang="fr" data-theme="dark">
@@ -54,8 +58,10 @@
     .off-btn[disabled] { opacity: .6; cursor: wait; }
     .off-status { min-height: 1.4em; font-size: .88rem; }
   </style>
+  <NoelTete ld={false} />
 </head>
 <body data-page="seance-offerte">
+  <NoelBandeau />
   <main class="off-wrap">
     <p class="off-kick">Sur invitation</p>
     <h1 class="off-h1">Ta séance est offerte.</h1>

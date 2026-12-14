@@ -1,0 +1,46 @@
+---
+/* Noël, dans le <head> de chaque page — rien si le build a lieu après NOEL_FIN.
+   1. Un script en ligne, joué AVANT la première peinture : html[data-noel]
+      tant que l'offre court (le CSS réserve la place du bandeau : rien ne
+      bouge), html[data-noel-clos] si le bandeau a été fermé depuis moins de
+      24 h, html[data-noel-fini] passé l'heure (tout [data-noel-seul] s'efface
+      d'une page restée en cache). Il porte aussi la croix du bandeau et le
+      compte des jours, pour les pages qui ne chargent aucun module.
+   2. La feuille de Noël.
+   3. Les deux offres en JSON-LD, rattachées à la salle (#salle) — `ld` à
+      false sur les pages qui ne décrivent pas la salle. */
+import { NOEL_FIN, noelActif, OFFRES_NOEL } from "../../public/assets/js/noel.js";
+
+interface Props { ld?: boolean }
+const { ld = true } = Astro.props;
+const actif = noelActif();
+
+const tete = `(function(){var d=document.documentElement,f=Date.parse(${JSON.stringify(NOEL_FIN)});if(Date.now()>=f){d.setAttribute("data-noel-fini","");return}d.setAttribute("data-noel","");try{var t=+localStorage.getItem("bcs-noel-bandeau");if(t&&Date.now()-t<864e5)d.setAttribute("data-noel-clos","")}catch(e){}
+document.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest(".noel-bandeau__x");if(!x)return;d.setAttribute("data-noel-clos","");try{localStorage.setItem("bcs-noel-bandeau",String(Date.now()))}catch(e){}});
+document.addEventListener("DOMContentLoaded",function(){var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("/"),n=Math.round((Date.UTC(2026,11,31)-Date.UTC(+p[2],+p[1]-1,+p[0]))/864e5),c=n<=0?"dernier jour":"J-"+n,l=n<=0?"Dernier jour : l’offre s’arrête ce soir à minuit":"Plus que "+(n+1)+" jours pour en profiter";[].forEach.call(document.querySelectorAll("[data-noel-jours]"),function(el){el.textContent=el.getAttribute("data-noel-jours")==="long"?l:c})})})();`;
+
+const offre = (o) => ({
+  "@type": "Offer",
+  "@id": `https://club-boxe-toulouse.com/#offre-noel-${o.duree.replace(" ", "-")}`,
+  name: `Offre de Noël Boxing Center — ${o.duree} d’abonnement`,
+  description: `${o.duree} de cours illimités dans les 5 salles Boxing Center de Toulouse et de son agglomération, badge et frais d’inscription inclus, aucun prélèvement ensuite. Jusqu’au 31 décembre 2026 à 23 h 59.`,
+  price: `${o.prix}.00`,
+  priceCurrency: "EUR",
+  priceSpecification: [
+    { "@type": "UnitPriceSpecification", price: `${o.prix}.00`, priceCurrency: "EUR" },
+    { "@type": "UnitPriceSpecification", priceType: "https://schema.org/StrikethroughPrice", price: `${o.barre}.00`, priceCurrency: "EUR" },
+  ],
+  validThrough: NOEL_FIN,
+  availability: "https://schema.org/InStock",
+  url: "https://boutique.boxingcenter.fr/offre-noel",
+  offeredBy: { "@id": "https://club-boxe-toulouse.com/#salle" },
+});
+const graphe = JSON.stringify({ "@context": "https://schema.org", "@graph": OFFRES_NOEL.map(offre) });
+---
+{actif && (
+  <>
+    <script is:inline set:html={tete}></script>
+    <link rel="stylesheet" href="/assets/css/noel.css?v=1" />
+    {ld && <script is:inline type="application/ld+json" set:html={graphe}></script>}
+  </>
+)}

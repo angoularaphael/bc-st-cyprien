@@ -1,4 +1,8 @@
 ---
+import NoelTete from "../../components/NoelTete.astro";
+import NoelBandeau from "../../components/NoelBandeau.astro";
+import { noelActif, lienNoel, BOUTON_NOEL, OFFRES_NOEL, INCLUS, prixNoel, compte } from "../../../public/assets/js/noel.js";
+const noel = noelActif();
 /* LES PARTENAIRES (30/11/2026) — page demandée pour tous les sites Boxing
    Center : l’activité de chaque partenaire, ses coordonnées, et ses remises
    s’il y en a. Logos détourés des affiches « Merci à notre partenaire »
@@ -128,10 +132,12 @@ const LD = JSON.stringify({
     .pt-affiche h2 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); margin: 1rem 0 1.1rem; }
   </style>
   <script is:inline>document.documentElement.classList.add('fx');</script>
+  <NoelTete ld={false} />
 </head>
 
 <body data-page="partenaires">
   <a class="sr-only" href="#main">Aller au contenu</a>
+  <NoelBandeau />
   <div id="nav"></div>
   <div id="drawer"></div>
 
@@ -220,7 +226,7 @@ const LD = JSON.stringify({
       <a href="/tarifs/">Tarifs</a>
       <a href="/contact/">Contact</a>
       <a href="https://boxingcenter.fr/">Boxing Center — le groupe</a>
-      <a href="https://boutique.boxingcenter.fr/">La boutique Boxing Center</a>
+      <a href="https://boutique.boxingcenter.fr/?utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026">La boutique Boxing Center</a>
       <a href="https://boxe-toulouse.com/">Boxing Center Minimes</a>
       <a href="https://boxing-center-portet.fr/">Boxing Center Portet-sur-Garonne</a>
       <a href="https://clubmma.fr/">Boxing Center États-Unis</a>
@@ -238,7 +244,7 @@ const LD = JSON.stringify({
   </a>
 
   <script is:inline defer src="/assets/js/vendor.min.js?v=22"></script>
-  <script is:inline type="module" src="/assets/js/site.js?v=32"></script>
+  <script is:inline type="module" src="/assets/js/site.js?v=33"></script>
   <script is:inline type="module" src="/assets/js/partenaires.js?v=1"></script>
 </body>
 </html>
