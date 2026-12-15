@@ -406,3 +406,7 @@ html[data-noel] .abo--noel .noel-eco i { font-size: 1rem; }
 /* l'encart du héros : les deux prix en or (couleurs de la saison), le tampon centré sous chacun */
 html[data-noel] .noel-hero .noel-prix { color: #ffd27f; }
 html[data-noel] .noel-hero .noel-eco { justify-content: center; }
+/* le pop-up prend les couleurs de la vitrine : vert sapin et rouge, les deux prix en or (le 99 était blanc) */
+.noel-pop { background: radial-gradient(120% 120% at 100% 0%, rgba(232,0,28,.32), transparent 55%), linear-gradient(160deg, #0f4d34 0%, #082b1e 58%, #3d0410 100%) !important;
+  box-shadow: 0 0 0 1px rgba(255,210,127,.5) inset, 0 30px 80px rgba(0,0,0,.55); }
+.noel-pop .noel-prix { color: #ffd27f; }
