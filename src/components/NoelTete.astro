@@ -17,7 +17,7 @@ const actif = noelActif();
 
 const tete = `(function(){var d=document.documentElement,f=Date.parse(${JSON.stringify(NOEL_FIN)});if(Date.now()>=f){d.setAttribute("data-noel-fini","");return}d.setAttribute("data-noel","");try{var t=+localStorage.getItem("bcs-noel-bandeau");if(t&&Date.now()-t<864e5)d.setAttribute("data-noel-clos","")}catch(e){}
 document.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest(".noel-bandeau__x");if(!x)return;d.setAttribute("data-noel-clos","");try{localStorage.setItem("bcs-noel-bandeau",String(Date.now()))}catch(e){}});
-document.addEventListener("DOMContentLoaded",function(){var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("/"),n=Math.round((Date.UTC(2026,11,31)-Date.UTC(+p[2],+p[1]-1,+p[0]))/864e5),c=n<=0?"dernier jour":"J-"+n,l=n<=0?"Dernier jour : l’offre s’arrête ce soir à minuit":"Plus que "+(n+1)+" jours pour en profiter";[].forEach.call(document.querySelectorAll("[data-noel-jours]"),function(el){el.textContent=el.getAttribute("data-noel-jours")==="long"?l:c})})})();`;
+document.addEventListener("DOMContentLoaded",function(){var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("/"),n=Math.round((Date.UTC(2026,11,31)-Date.UTC(+p[2],+p[1]-1,+p[0]))/864e5),c=n<=0?"dernier jour":"J-"+n,l=n<=0?"Dernier jour : l’offre s’arrête ce soir à minuit":(n===1?"Un seul jour encore : fin demain à minuit":"Plus que "+n+" jours pour en profiter");[].forEach.call(document.querySelectorAll("[data-noel-jours]"),function(el){el.textContent=el.getAttribute("data-noel-jours")==="long"?l:c})})})();`;
 
 const offre = (o) => ({
   "@type": "Offer",

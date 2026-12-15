@@ -59,7 +59,7 @@ export function joursRestants(t = Date.now()) {
 export function compte(t = Date.now()) {
   const n = joursRestants(t);
   if (n <= 0) return { court: "dernier jour", long: "Dernier jour : l’offre s’arrête ce soir à minuit" };
-  return { court: `J-${n}`, long: `Plus que ${n + 1} jours pour en profiter` };
+  return { court: `J-${n}`, long: n === 1 ? "Un seul jour encore : fin demain à minuit" : `Plus que ${n} jours pour en profiter` };
 }
 
 /* Pages où rien ne s'ouvre tout seul : on y vient chercher une adresse, un
