@@ -36,11 +36,18 @@ const offre = (o) => ({
   offeredBy: { "@id": "https://club-boxe-toulouse.com/#salle" },
 });
 const graphe = JSON.stringify({ "@context": "https://schema.org", "@graph": OFFRES_NOEL.map(offre) });
+/* LA SAISON (public/assets/js/noel-saison.js) : rive gauche, la grande fresque
+   au-dessus du ring prend les lumières de Noël — des lumières floues, dorées
+   et rouges, dérivent comme vues à travers la buée d'une vitrine. Sous la
+   barre, un trait de bombe d'or, coulures comprises : la main de la fresque. */
+const saison = `window.NOEL_SAISON={fin:${JSON.stringify(NOEL_FIN)},matiere:"bokeh",couleurs:["rgba(255,214,140,.9)","rgba(242,178,74,.85)","rgba(232,0,28,.6)","rgba(255,255,255,.7)"],opacite:.9,nombre:innerWidth<760?16:30,z:7990,cadre:function(){var n=document.querySelector(".nav");if(!n||n.querySelector(".bs-coulure"))return;var c=document.createElement("div");c.className="bs-coulure";c.setAttribute("aria-hidden","true");c.innerHTML='<svg viewBox="0 0 1440 26" preserveAspectRatio="none"><path d="M0 4 C 240 2 480 7 720 4 C 960 1 1200 6 1440 3 L1440 6 C1380 6 1372 7 1370 12 C1368 19 1362 19 1361 12 C1360 7 1300 7 1100 7 C1040 7 1035 8 1033 15 C1031 25 1024 25 1023 15 C1022 8 900 8 760 7 C700 7 694 9 692 13 C690 18 685 18 684 13 C683 8 500 8 380 8 C320 8 314 9 313 16 C311 23 305 23 304 16 C303 9 200 8 120 8 C70 8 66 9 65 12 C63 16 59 16 58 12 C57 8 20 7 0 7 Z"/></svg>';n.appendChild(c)}};`;
 ---
 {actif && (
   <>
     <script is:inline set:html={tete}></script>
-    <link rel="stylesheet" href="/assets/css/noel.css?v=1" />
+    <script is:inline set:html={saison}></script>
+    <script is:inline src="/assets/js/noel-saison.js?v=2" defer></script>
+    <link rel="stylesheet" href="/assets/css/noel.css?v=2" />
     {ld && <script is:inline type="application/ld+json" set:html={graphe}></script>}
   </>
 )}

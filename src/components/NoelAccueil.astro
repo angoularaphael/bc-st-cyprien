@@ -14,6 +14,7 @@ const actif = noelActif();
         <li class="noel-hero__offre"><span class="noel-hero__duree">{o.duree}</span><Fragment set:html={prixNoel(o)} /></li>
       ))}
     </ul>
-    <p class="noel-hero__inclus">{INCLUS}</p>
+    <p class="bs-chrono" data-noel-chrono><span class="bs-chrono__l">Dernier round</span><b data-u="j">--</b><small>j</small><b data-u="h">--</b><i>:</i><b data-u="m">--</b><i>:</i><b data-u="s">--</b></p>
+    <p class="noel-hero__inclus">{INCLUS} · en 3x par carte : <span data-noel-3x="149">49,68 € puis 2 × 49,66 €</span></p>
   </div>
 )}

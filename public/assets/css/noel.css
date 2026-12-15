@@ -324,3 +324,24 @@ html.noel-pop-ouvert { overflow: hidden; }
    coupaient chacun dans sa colonne sur téléphone (vu à 390 px) */
 .noel-encart__k, .noel-pop__kicker { display: block; }
 .noel-encart__k::before, .noel-pop__kicker::before { display: inline-block; margin-right: .8ch; vertical-align: .12em; }
+
+/* =====================================================================
+   LA SAISON (15/12) — public/assets/js/noel-saison.js
+   ===================================================================== */
+/* un trait de bombe d'or sous la barre, avec ses coulures — la main de la fresque */
+.bs-coulure { position: absolute; left: 0; right: 0; bottom: -22px; height: 26px; pointer-events: none; }
+.bs-coulure svg { width: 100%; height: 100%; display: block; }
+.bs-coulure path { fill: #f2b24a; filter: drop-shadow(0 0 6px rgba(242,178,74,.55)); opacity: .92; }
+html.is-menu-open .bs-coulure, .nav.is-scrolled .bs-coulure { opacity: .7; }
+
+/* le chrono du dernier round, en or */
+.bs-chrono { margin: .35rem auto .15rem; display: inline-flex; align-items: baseline; gap: .1rem; padding: .45rem .75rem .4rem;
+  background: rgba(5,8,15,.82); border: 1px solid rgba(242,178,74,.4); border-radius: 999px; font-variant-numeric: tabular-nums; }
+.bs-chrono__l { font: 600 .64rem/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #e8c58a; margin-right: .55rem; align-self: center; }
+.bs-chrono b { font: 700 1.5rem/1 var(--f-display); color: #ffd98a; text-shadow: 0 0 10px rgba(242,178,74,.5); min-width: 1.25em; text-align: center; }
+.bs-chrono small { font: 600 .7rem/1 var(--f-mono); color: #e8c58a; margin: 0 .3rem 0 .05rem; text-transform: uppercase; }
+.bs-chrono i { font-style: normal; font: 700 1.2rem/1 var(--f-display); color: #e8c58a; animation: bsPoints 1s steps(1) infinite; }
+@keyframes bsPoints { 50% { opacity: .25; } }
+html:not([data-noel]) .bs-chrono { display: none; }
+@media (prefers-reduced-motion: reduce) { .bs-chrono i { animation: none; } }
+.noel-bandeau__jours--chrono { font-variant-numeric: tabular-nums; min-width: 8.2em; text-align: center; }
