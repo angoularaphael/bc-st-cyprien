@@ -2,7 +2,7 @@
 import NoelTete from "../components/NoelTete.astro";
 import NoelBandeau from "../components/NoelBandeau.astro";
 import NoelAccueil from "../components/NoelAccueil.astro";
-import { noelActif, lienNoel, BOUTON_NOEL, OFFRES_NOEL, INCLUS, prixNoel, compte } from "../../public/assets/js/noel.js";
+import { noelActif, lienNoel, BOUTON_NOEL, OFFRES_NOEL, INCLUS, prixNoel, ecoNoel, compte } from "../../public/assets/js/noel.js";
 const noel = noelActif();
 import { AUTEUR_PRINCIPAL } from "../../api/_lib/auteurs.js";
 import { SCHEDULE, SEMAINE, HOME_FAQ, REVIEWS, NETWORK } from "../../public/assets/js/data.js";
@@ -475,15 +475,18 @@ const FAQ_LD = JSON.stringify({
         <div class="essai essai--abos" data-reveal>
           <div class="essai__spot" aria-hidden="true"></div>
           <div class="essai__body">
-            <span class="eyebrow">{noel ? "Noël d’abord, puis sans engagement" : "Sans engagement"}</span>
-            <h2 class="display essai__title"><span class="reveal-mask"><span>Toutes les quatre semaines,</span></span><span class="reveal-mask"><span class="tint">et tu arrêtes quand tu veux.</span></span></h2>
-            <p class="lead essai__lead">Les cours à volonté, la salle ouverte de 10h à 21h30, et les quatre autres clubs du réseau avec. Tu paies la première période par carte, on prélève ensuite ; le badge, 34,99€, est débité quelques jours après.</p>
+            <span class="eyebrow">{noel ? "Offres de Noël · jusqu’au 31 décembre" : "Sans engagement"}</span>
+            {noel
+              ? <h2 class="display essai__title"><span class="reveal-mask"><span>Ton hiver sur le ring,</span></span><span class="reveal-mask"><span class="tint">réglé une fois pour toutes.</span></span></h2>
+              : <h2 class="display essai__title"><span class="reveal-mask"><span>Toutes les quatre semaines,</span></span><span class="reveal-mask"><span class="tint">et tu arrêtes quand tu veux.</span></span></h2>}
+            {noel ? <p class="lead essai__lead">Six mois ou trois mois de cours à volonté dans les cinq salles du réseau, le badge et l’inscription compris, et plus rien de prélevé ensuite. À offrir aussi : le badge attend au comptoir, à son nom.</p> : <p class="lead essai__lead">Les cours à volonté, la salle ouverte de 10h à 21h30, et les quatre autres clubs du réseau avec. Tu paies la première période par carte, on prélève ensuite ; le badge, 34,99€, est débité quelques jours après.</p>}
           </div>
           <ul class="essai__cta abos">
             {noel && OFFRES_NOEL.map((o) => (
               <li class="abo abo--noel" data-noel-seul>
                 <span class="abo__qui">Noël · {o.duree}</span>
                 <Fragment set:html={prixNoel(o)} />
+                <Fragment set:html={ecoNoel(o)} />
                 <span class="abo__s">badge et inscription inclus · réglé une fois</span>
                 <a class="btn btn--noel" data-magnetic href={lienNoel("piege", "accueil-" + o.cle)}><span>{BOUTON_NOEL}</span></a>
               </li>

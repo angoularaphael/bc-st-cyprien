@@ -9,7 +9,7 @@ import { NAV, LINKS, SALLE, NETWORK, DISCIPLINES, picture, pictureEl } from "./d
 import { mountRoulette } from "./roulette.js?v=27";
 /* Noël 2026 : la barre, le menu et le panneau lisent leurs offres ici ;
    après le 31/12 à 23 h 59, ces fonctions rendent le site d'avant. */
-import { boutonNav, monterNoel } from "./noel.js?v=1";
+import { boutonNav, monterNoel, noelActif } from "./noel.js?v=1";
 /* ------------------------- MAILLAGE DE MARQUE ---------------------- *
  * Le réseau propriétaire est un maillage VOULU : les liens sortants vers
  * boxingcenter.fr, la boutique et les salles sœurs partent en target=_blank
@@ -40,7 +40,7 @@ function mountNav() {
   const principales = NAV.filter((n) => n.top !== false);
   const links = principales.map(
     (n) => `<a href="${n.href}"${n.href === path ? ' aria-current="page"' : ""}>${n.label}</a>`
-  ).join("") + boutonNav("barre");
+  ).join("") + (noelActif() ? "" : boutonNav("barre"));
   document.getElementById("nav").innerHTML = `
     <nav class="nav" id="site-nav" aria-label="Navigation principale">
       <a class="nav__brand" href="/" aria-label="Boxing Center Saint-Cyprien — accueil">
@@ -53,7 +53,7 @@ function mountNav() {
           ${ext(LINKS.groupe, "Le réseau", "Boxing Center — le site du groupe")}
           ${ext(LINKS.boutique, "Boutique", "La boutique Boxing Center")}
         </div>
-        <a class="btn btn--primary nav__cta" data-magnetic href="${LINKS.prelevement}"><span>Je m’abonne</span></a>
+        ${noelActif() ? boutonNav("cta") : `<a class="btn btn--primary nav__cta" data-magnetic href="${LINKS.prelevement}"><span>Je m’abonne</span></a>`}
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </nav>`;

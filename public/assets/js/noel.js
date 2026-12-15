@@ -39,12 +39,15 @@ export function lienNoel(support, contenu = "") {
 
 /* Les deux formules, dans l'ordre imposé : six mois, puis trois. */
 export const OFFRES_NOEL = [
-  { cle: "noel-6", duree: "6 mois", prix: 149, barre: 250, eco: "101 € économisés, moins de 25 € par mois" },
-  { cle: "noel-3", duree: "3 mois", prix: 99, barre: 150, eco: "51 € économisés" },
+  { cle: "noel-6", duree: "6 mois", prix: 149, barre: 250, eco: "101 € économisés, moins de 25 € par mois", mois: "moins de 25 € le mois" },
+  { cle: "noel-3", duree: "3 mois", prix: 99, barre: 150, eco: "51 € économisés", mois: "33 € le mois" },
 ];
 
 /** Le prix tel qu'on le voit (149, « € » collé, 250 barré) et tel qu'on
     l'entend : un lecteur d'écran dit « 149 euros au lieu de 250 euros ». */
+/** L'économie qui saute aux yeux (Eddy, 15/12) : un tampon rouge, l'équivalent mensuel en italique. */
+export const ecoNoel = (o) => `<span class="noel-eco" aria-hidden="true"><b>−${o.barre - o.prix} €</b><i>${o.mois}</i></span>`;
+
 export function prixNoel(o) {
   return `<span class="noel-prix"><span class="noel-prix__vu" aria-hidden="true"><b>${o.prix}</b><i>€</i><s>${o.barre} €</s></span><span class="sr-only">${o.prix} euros au lieu de ${o.barre} euros</span></span>`;
 }
@@ -94,11 +97,11 @@ function panneauHTML() {
       <li class="noel-pop__offre">
         <span class="noel-pop__duree">${o.duree}</span>
         ${prixNoel(o)}
-        <span class="noel-pop__eco">${o.eco}</span>
+        ${ecoNoel(o)}
       </li>`).join("");
   return `
     <button class="noel-pop__x" type="button" data-noel-fermer aria-label="Fermer les offres de Noël"><span aria-hidden="true">✕</span></button>
-    <div class="noel-pop__visuel"><img src="/assets/noel/ring-sapin-640.webp" srcset="/assets/noel/ring-sapin-640.webp 640w, /assets/noel/ring-sapin-1200.webp 1200w" sizes="540px" width="640" height="332" alt="" decoding="async" /></div>
+    <div class="noel-pop__visuel"><img src="/assets/noel/ring-sapin-640.webp" srcset="/assets/noel/ring-sapin-640.webp 640w, /assets/noel/ring-sapin-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 640px" width="1200" height="622" alt="" decoding="async" /></div>
     <div class="noel-pop__boite">
       <p class="noel-pop__kicker">Offres de Noël · ${c.court}</p>
       <h2 class="noel-pop__titre" id="noel-pop-titre" data-pour-moi="Ton hiver sur le ring, rive gauche." data-cadeau="Offre-lui son hiver sur le ring.">Ton hiver sur le ring, rive gauche.</h2>
@@ -110,7 +113,7 @@ function panneauHTML() {
       <p class="noel-pop__inclus">${INCLUS} · <span data-pour-moi="rien ne se prélève ensuite" data-cadeau="on l’inscrit à son nom, le badge l’attend au comptoir">rien ne se prélève ensuite</span></p>
       <p class="noel-pop__3x">En 3x par carte, les 6 mois : ${troisFois()}</p>
       <a class="btn btn--noel noel-pop__go" href="${lienNoel("popup", "pour-moi")}"><span>${BOUTON_NOEL}</span></a>
-      <p class="noel-pop__pied">Carte en une fois ou en 3x sans frais · PayPal en une fois, ou en 3x si ton compte y a droit. <a href="/tarifs/">Sans engagement : 36,99 € étudiant, 44,99 € adulte</a></p>
+      <p class="noel-pop__pied">Carte en une fois ou en 3x sans frais · PayPal en une fois, ou en 3x si ton compte y a droit.</p>
     </div>`;
 }
 
@@ -199,13 +202,15 @@ export function offresCadran(quotidiennes) {
     href: lienNoel("piege", "cadran-" + o.cle),
     cta: "J’en profite",
     noel: true,
-  })).concat(quotidiennes);
+  })); /* Noël seul (Eddy, 15/12) : étudiant et adulte reviennent sur le cadran à minuit le 31 */
 }
 
 /** L'entrée de Noël dans la barre (un lien de plus, doré) et dans le menu
     (le bouton du site, en or) : rien après l'heure. */
 export function boutonNav(ou) {
   if (!noelActif()) return "";
+  /* à Noël, la pilule remplace « Je m’abonne » (Eddy, 15/12) */
+  if (ou === "cta") return `<a class="btn nav__cta noel-pilule" href="${lienNoel("nav", "pilule")}" aria-label="Offre de Noël : 6 mois à 149 € au lieu de 250 €, 101 € de moins"><span class="noel-pilule__k" aria-hidden="true">★ Noël · 6 mois</span><b>149 €</b><em>−101 €</em></a>`;
   return ou === "menu"
     ? `<a class="btn btn--noel" href="${lienNoel("nav", "menu")}"><span>Offres de Noël</span></a>`
     : `<a class="nav__noel" href="${lienNoel("nav", "barre")}" aria-label="Offres de Noël"><span class="noel-nav__etoile" aria-hidden="true">★</span>Noël</a>`;

@@ -3,7 +3,7 @@
    Plex Mono, les deux prix dans le Space Grotesk de la devise « Débutants ·
    Loisir · Compétition », ce qui est compris. Le bouton d'or, lui, se pose
    en tête de la rangée de boutons du héros (index.astro). */
-import { noelActif, OFFRES_NOEL, INCLUS, prixNoel } from "../../public/assets/js/noel.js";
+import { noelActif, OFFRES_NOEL, INCLUS, prixNoel, ecoNoel } from "../../public/assets/js/noel.js";
 const actif = noelActif();
 ---
 {actif && (
@@ -11,7 +11,7 @@ const actif = noelActif();
     <p class="noel-hero__k"><span class="noel-hero__etoile" aria-hidden="true">★</span> Offres de Noël <span aria-hidden="true">·</span> <span data-noel-jours="court">jusqu’au 31/12</span></p>
     <ul class="noel-hero__offres">
       {OFFRES_NOEL.map((o) => (
-        <li class="noel-hero__offre"><span class="noel-hero__duree">{o.duree}</span><Fragment set:html={prixNoel(o)} /></li>
+        <li class="noel-hero__offre"><span class="noel-hero__duree">{o.duree}</span><Fragment set:html={prixNoel(o)} /><Fragment set:html={ecoNoel(o)} /></li>
       ))}
     </ul>
     <p class="bs-chrono" data-noel-chrono><span class="bs-chrono__l">Dernier round</span><b data-u="j">--</b><small>j</small><b data-u="h">--</b><i>:</i><b data-u="m">--</b><i>:</i><b data-u="s">--</b></p>
