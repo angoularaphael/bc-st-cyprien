@@ -4,6 +4,22 @@
     "verdict": "avif",
     "q": 40
   },
+  "noel/vitrine/noel-3-mois-1080.webp": {
+    "octets": 284992,
+    "verdict": "webp"
+  },
+  "noel/vitrine/noel-3-mois-720.webp": {
+    "octets": 168802,
+    "verdict": "webp"
+  },
+  "noel/vitrine/noel-6-mois-1080.webp": {
+    "octets": 286822,
+    "verdict": "webp"
+  },
+  "noel/vitrine/noel-6-mois-720.webp": {
+    "octets": 169696,
+    "verdict": "webp"
+  },
   "sc/ados-pattes.webp": {
     "octets": 256300,
     "verdict": "webp"
