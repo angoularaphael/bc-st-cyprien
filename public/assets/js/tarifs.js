@@ -45,7 +45,7 @@ function renderPromos() {
     const { n, c } = morceaux(o.price);
     const unite = [o.unit, o.carte].filter(Boolean).join(" · ");
     return `
-    <article class="promo promo--duo" data-hors-noel>
+    <article class="promo promo--duo">
       <div class="promo__tete"><span class="promo__flag">${flag}</span></div>
       <h3 class="promo__name">${o.name}</h3>
       <div class="promo__price"><span class="sr-only">${lu(o.price)}${o.carte ? `, ${o.carte}` : ""}</span><b aria-hidden="true">${n}</b><span class="promo__eur" aria-hidden="true">€${c}</span><small>${unite}</small></div>
@@ -62,9 +62,12 @@ function renderPromos() {
       <p class="promo__detail">${c.accroche}. ${INCLUS}.</p>
       <a class="btn btn--noel" data-magnetic href="${lienNoel("piege", "tarifs-" + c.cle)}"><span>${BOUTON_NOEL}</span></a>
     </article>`).join("");
-  el.innerHTML = noel + card(PROMOS.etudiant, "Sur justificatif")
+  /* Noël a sa rangée et son titre (#promos-noel) ; sans elle (après le 31), il n'y a plus de cartes de Noël */
+  const rangNoel = $("#promos-noel");
+  if (rangNoel) rangNoel.innerHTML = noel;
+  el.innerHTML = (rangNoel ? "" : noel) + card(PROMOS.etudiant, "Sur justificatif")
     + card(PROMOS.adulte, "Sans engagement")
-    + (PROMOS.modalites ? `<p class="promos__note" data-hors-noel>${PROMOS.modalites}</p>` : "");
+    + (PROMOS.modalites ? `<p class="promos__note">${PROMOS.modalites}</p>` : "");
 }
 
 /* Une carte tarif — même gabarit pour les classiques et les compléments. */

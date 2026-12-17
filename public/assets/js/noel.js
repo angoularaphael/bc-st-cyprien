@@ -121,6 +121,8 @@ function ouvrirPanneau(cadran) {
   if (document.querySelector("dialog.noel-pop")) return;
   const d = document.createElement("dialog");
   d.className = "noel-pop";
+  /* la molette appartient au pop-up (17/12) : Lenis la laissait à la page, qui défilait derrière */
+  d.setAttribute("data-lenis-prevent", "");
   d.setAttribute("aria-labelledby", "noel-pop-titre");
   d.setAttribute("aria-modal", "true");
   d.innerHTML = panneauHTML();
@@ -144,6 +146,7 @@ function ouvrirPanneau(cadran) {
   d.querySelector("[data-noel-fermer]").addEventListener("click", fermer);
   d.addEventListener("click", (e) => { if (e.target === d) fermer(); });   /* clic sur le voile */
   d.addEventListener("close", () => {
+    window.BC?.lenis?.start();
     document.documentElement.classList.remove("noel-pop-ouvert");
     cadran?.classList.remove("is-hidden-noel");
     setTimeout(() => d.remove(), 400);
@@ -152,6 +155,7 @@ function ouvrirPanneau(cadran) {
   cadran?.classList.add("is-hidden-noel");
   /* noel-pop-vu : l'assistant ne se présente plus pendant cette visite */
   document.documentElement.classList.add("noel-pop-ouvert", "noel-pop-vu");
+  window.BC?.lenis?.stop();
   d.showModal();
   d.querySelector('[data-pour="pour-moi"]')?.focus();
   marquerVu();

@@ -510,7 +510,7 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
           <p class="eyebrow" data-reveal>Le prix</p>
           <h2 class="display dp-h2" id="t-tarifs"><span class="reveal-mask"><span>{p.tarifs.titre}</span></span></h2>
           <p class="dp-intro" data-reveal data-hors-noel={noel && OFFRES.duo ? "" : undefined} set:html={html(p.tarifs.texte)}></p>
-          {noel && OFFRES.duo && <p class="dp-intro noel-phrase" data-noel-seul data-reveal>L’essai coûte 10&nbsp;€. Ensuite, jusqu’au 31 décembre, c’est l’offre de Noël qui t’ouvre la salle : <strong>149&nbsp;€ les six mois</strong> ou <strong>99&nbsp;€ les trois</strong>, payés une fois, badge et inscription compris.</p>}
+          {noel && OFFRES.duo && <p class="dp-intro noel-phrase" data-noel-seul data-reveal>L’essai coûte 10&nbsp;€. Ensuite, jusqu’au 31 décembre, c’est l’offre de Noël qui t’ouvre la salle : <a class="noel-lien" href="https://boutique.boxingcenter.fr/offre-noel?utm_source=club-boxe-toulouse.com&amp;utm_medium=phrase&amp;utm_campaign=noel-2026&amp;utm_content=discipline" target="_blank" rel="noopener"><strong>149&nbsp;€ les six mois</strong></a> ou <a class="noel-lien" href="https://boutique.boxingcenter.fr/offre-noel?utm_source=club-boxe-toulouse.com&amp;utm_medium=phrase&amp;utm_campaign=noel-2026&amp;utm_content=discipline" target="_blank" rel="noopener"><strong>99&nbsp;€ les trois</strong></a>, payés une fois, badge et inscription compris.</p>}
         </div>
         <div class="dp-offres">
           {noel && cle !== "kids" && (

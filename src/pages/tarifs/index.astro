@@ -390,7 +390,8 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
           <span class="eyebrow">Noël · jusqu’au 31 décembre</span>
           <h2 class="display" style="margin-top:1rem;font-size:clamp(1.9rem,4.4vw,3rem)"><span class="reveal-mask"><span>Six mois ou trois,</span></span><span class="reveal-mask"><span class="tint">payés une fois pour toutes.</span></span></h2>
         </div>}
-        <div data-reveal data-hors-noel style="margin-bottom:clamp(1.6rem,4vw,2.4rem)">
+        {noel && <div class="promos promos--noel" id="promos-noel" data-noel-seul data-reveal-group></div>}
+        <div class="noel-apres" data-reveal style="margin-bottom:clamp(1.6rem,4vw,2.4rem)">
           <span class="eyebrow">Sans engagement</span>
           <h2 class="display" style="margin-top:1rem;font-size:clamp(1.9rem,4.4vw,3rem)"><span class="reveal-mask"><span>Étudiant ou adulte,</span></span><span class="reveal-mask"><span class="tint">toutes les quatre semaines.</span></span></h2>
         </div>
@@ -405,7 +406,7 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
           <span class="eyebrow">Payer d’avance</span>
           <h2 class="display" style="margin-top:1rem;font-size:clamp(1.9rem,4.4vw,3rem)">Ou tout régler en une fois.</h2>
           <p class="lead" style="margin-top:.9rem;max-width:56ch">Trois durées au comptant — 3, 6 ou 12 mois — payées d’un coup sur la boutique, et plus aucun prélèvement à suivre derrière.</p>
-          {noel && <p class="lead noel-phrase" data-noel-seul style="margin-top:.6rem;max-width:56ch">Jusqu’au 31 décembre, les trois et les six mois passent au prix de Noël, plus haut : <strong>99&nbsp;€</strong> et <strong>149&nbsp;€</strong>, badge compris. L’année reste à 400&nbsp;€.</p>}
+          {noel && <p class="lead noel-phrase" data-noel-seul style="margin-top:.6rem;max-width:56ch">Jusqu’au 31 décembre, les trois et les six mois passent au prix de Noël, plus haut : <a class="noel-lien" href="https://boutique.boxingcenter.fr/offre-noel?utm_source=club-boxe-toulouse.com&amp;utm_medium=phrase&amp;utm_campaign=noel-2026&amp;utm_content=tarifs" target="_blank" rel="noopener"><strong>99&nbsp;€</strong></a> et <a class="noel-lien" href="https://boutique.boxingcenter.fr/offre-noel?utm_source=club-boxe-toulouse.com&amp;utm_medium=phrase&amp;utm_campaign=noel-2026&amp;utm_content=tarifs" target="_blank" rel="noopener"><strong>149&nbsp;€</strong></a>, badge compris. L’année reste à 400&nbsp;€.</p>}
         </div>
         <div class="tarifs" id="classiques" data-reveal-group></div>
       </div>
@@ -442,11 +443,11 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
         </div>
         <ul class="cond" data-reveal>
           <li>La séance d’essai coûte 10€, toutes disciplines, gants et matériel prêtés, sans engagement.</li>
-          {noel && <li class="noel-phrase" data-noel-seul>Jusqu’au 31 décembre, l’offre de Noël : <strong>149&nbsp;€ les six mois</strong> au lieu de 250&nbsp;€, <strong>99&nbsp;€ les trois</strong> au lieu de 150&nbsp;€. Badge et frais d’inscription inclus, un seul paiement, rien de prélevé ensuite.</li>}
-          {noel && <li class="noel-phrase" data-noel-seul>Au comptant, l’année reste à <strong>400&nbsp;€</strong> ; les trois et six mois sont au prix de Noël jusqu’au 31.</li>}
-          <li data-hors-noel>L’abonnement sans engagement se paie par échéances de 4 semaines : <strong>36,99€ étudiant</strong>, carte étudiante requise, et <strong>44,99€ adulte</strong>. Cours illimités, accès libre de 10h à 21h30 et entrée dans les 5 salles du réseau.</li>
-          <li data-hors-noel>Ta carte bancaire règle la toute première période ; les suivantes passent par ton IBAN. Prévois en plus <strong>34,99€ pour le badge d’accès</strong>, débités peu après ton inscription.</li>
-          <li data-hors-noel>Au comptant, sans prélèvement : <strong>150€</strong> les 3 mois, <strong>250€</strong> les 6 mois, <strong>400€</strong> les 12 mois.</li>
+          {noel && <li class="noel-phrase" data-noel-seul>Jusqu’au 31 décembre, l’offre de Noël : <a class="noel-lien" href="https://boutique.boxingcenter.fr/offre-noel?utm_source=club-boxe-toulouse.com&amp;utm_medium=phrase&amp;utm_campaign=noel-2026&amp;utm_content=tarifs" target="_blank" rel="noopener"><strong>149&nbsp;€ les six mois</strong></a> au lieu de 250&nbsp;€, <a class="noel-lien" href="https://boutique.boxingcenter.fr/offre-noel?utm_source=club-boxe-toulouse.com&amp;utm_medium=phrase&amp;utm_campaign=noel-2026&amp;utm_content=tarifs" target="_blank" rel="noopener"><strong>99&nbsp;€ les trois</strong></a> au lieu de 150&nbsp;€. Badge et frais d’inscription inclus, un seul paiement, rien de prélevé ensuite.</li>}
+          {noel && <li class="noel-phrase" data-noel-seul>Au comptant, l’année reste à <a class="noel-lien" href="https://boutique.boxingcenter.fr/offre-noel?utm_source=club-boxe-toulouse.com&amp;utm_medium=phrase&amp;utm_campaign=noel-2026&amp;utm_content=tarifs" target="_blank" rel="noopener"><strong>400&nbsp;€</strong></a> ; les trois et six mois sont au prix de Noël jusqu’au 31.</li>}
+          <li>L’abonnement sans engagement se paie par échéances de 4 semaines : <strong>36,99€ étudiant</strong>, carte étudiante requise, et <strong>44,99€ adulte</strong>. Cours illimités, accès libre de 10h à 21h30 et entrée dans les 5 salles du réseau.</li>
+          <li>Ta carte bancaire règle la toute première période ; les suivantes passent par ton IBAN. Prévois en plus <strong>34,99€ pour le badge d’accès</strong>, débités peu après ton inscription.</li>
+          <li>Au comptant, sans prélèvement : <strong>150€</strong> les 3 mois, <strong>250€</strong> les 6 mois, <strong>400€</strong> les 12 mois.</li>
           <li>Le t-shirt Boxing Center est inclus dans chaque inscription enfant à l’école (295€/an, baby 250€).</li>
           <li>L’inscription, les prélèvements et le détail des formules se finalisent sur box-plus.</li>
         </ul>
@@ -490,7 +491,7 @@ import { AUTEUR_PRINCIPAL } from "../../../api/_lib/auteurs.js";
         <h2 class="display" style="font-size:clamp(2rem,5vw,3.6rem)"><span class="reveal-mask"><span>Dix euros.</span></span><span class="reveal-mask"><span class="tint">Puis tu décides.</span></span></h2>
         <p class="lead" data-reveal>Toutes disciplines, sans engagement. Dix euros pour te faire une idée, pas un centime de plus.</p>
         <div class="gong__cta" data-reveal>
-          {noel && <a class="btn btn--noel" data-noel-seul data-magnetic href={lienNoel("piege", "gong-tarifs")}><span>{BOUTON_NOEL}</span></a>}<a data-hors-noel class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Étudiant · 36,99€</span></a><a data-hors-noel class="btn" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Adulte · 44,99€</span></a>
+          {noel && <a class="btn btn--noel" data-noel-seul data-magnetic href={lienNoel("piege", "gong-tarifs")}><span>{BOUTON_NOEL}</span></a>}<a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Étudiant · 36,99€</span></a><a class="btn" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&utm_source=club-boxe-toulouse.com&utm_medium=lien&utm_campaign=noel-2026"><span>Adulte · 44,99€</span></a>
           <a class="btn btn--ghost" data-magnetic href="https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=st-cyprien"><span>Essayer une séance · 10€</span></a>
         </div>
       </div>
