@@ -509,7 +509,8 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
         <div class="dp-split__txt">
           <p class="eyebrow" data-reveal>Le prix</p>
           <h2 class="display dp-h2" id="t-tarifs"><span class="reveal-mask"><span>{p.tarifs.titre}</span></span></h2>
-          <p class="dp-intro" data-reveal set:html={html(p.tarifs.texte)}></p>
+          <p class="dp-intro" data-reveal data-hors-noel={noel && OFFRES.duo ? "" : undefined} set:html={html(p.tarifs.texte)}></p>
+          {noel && OFFRES.duo && <p class="dp-intro noel-phrase" data-noel-seul data-reveal>L’essai coûte 10&nbsp;€. Ensuite, jusqu’au 31 décembre, c’est l’offre de Noël qui t’ouvre la salle : <strong>149&nbsp;€ les six mois</strong> ou <strong>99&nbsp;€ les trois</strong>, payés une fois, badge et inscription compris.</p>}
         </div>
         <div class="dp-offres">
           {noel && cle !== "kids" && (
@@ -529,7 +530,7 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
               <a class="btn btn--noel dp-offre__cta" data-magnetic href={lienNoel("piege", "discipline-" + cle)}><span>{BOUTON_NOEL}</span></a>
             </article>
           )}
-          <article class="dp-offre" data-reveal aria-labelledby="t-offre">
+          <article class="dp-offre" data-reveal aria-labelledby="t-offre" data-hors-noel={noel && OFFRES.duo ? "" : undefined}>
             <p class="dp-offre__ruban mono">{OFFRES.phare.ruban}</p>
             <h3 class="dp-offre__nom" id="t-offre">{OFFRES.phare.nom}</h3>
             {OFFRES.duo ? (
@@ -561,7 +562,7 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
           </article>
           <ul class="dp-minis" data-reveal-group>
             {OFFRES.minis.map((m) => (
-              <li>
+              <li data-hors-noel={noel && m.nom.startsWith("Comptant") ? "" : undefined}>
                 <a class="dp-mini" href={m.href}>
                   <span class="dp-mini__nom mono">{m.nom}</span>
                   <span class="dp-mini__prix">{m.prix}</span>
@@ -644,7 +645,7 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
           <a class="btn btn--primary" data-magnetic href={LINKS.essai}><span>Réserver l’essai · {PRIX.essai}</span></a>
           {cle === "kids"
             ? <a class="btn" data-magnetic href={LINKS.enfants}><span>Inscrire mon enfant · {PRIX.ecole}</span></a>
-            : <>{noel && <a class="btn btn--noel" data-noel-seul data-magnetic href={lienNoel("piege", "gong-" + cle)}><span>{BOUTON_NOEL}</span></a>}<a class="btn" data-magnetic href={LINKS.etudiant}><span>Étudiant · {PRIX.etudiant}</span></a><a class="btn" data-magnetic href={LINKS.adulte}><span>Adulte · {PRIX.adulte}</span></a></>}
+            : <>{noel && <a class="btn btn--noel" data-noel-seul data-magnetic href={lienNoel("piege", "gong-" + cle)}><span>{BOUTON_NOEL}</span></a>}<a class="btn" data-hors-noel data-magnetic href={LINKS.etudiant}><span>Étudiant · {PRIX.etudiant}</span></a><a class="btn" data-hors-noel data-magnetic href={LINKS.adulte}><span>Adulte · {PRIX.adulte}</span></a></>}
         </div>
       </div>
     </section>

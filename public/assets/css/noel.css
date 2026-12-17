@@ -410,3 +410,14 @@ html[data-noel] .noel-hero .noel-eco { justify-content: center; }
 .noel-pop { background: radial-gradient(120% 120% at 100% 0%, rgba(232,0,28,.32), transparent 55%), linear-gradient(160deg, #0f4d34 0%, #082b1e 58%, #3d0410 100%) !important;
   box-shadow: 0 0 0 1px rgba(255,210,127,.5) inset, 0 30px 80px rgba(0,0,0,.55); }
 .noel-pop .noel-prix { color: #ffd27f; }
+/* =====================================================================
+   SAISON SEULE, PARTOUT (Eddy, 17/12 : « the 36 and 44 offers are still
+   there »). Jusqu'au 31 à minuit, plus aucune offre étudiant / adulte à
+   l'écran : liens d'inscription, cartes, boutons du gong, conditions
+   marqués [data-hors-noel]. Cachés, pas retirés : ils reviennent seuls.
+   ===================================================================== */
+html[data-noel] [data-hors-noel] { display: none !important; }
+/* la phrase de Noël : le texte du site, l'or en soulignement, lisible sur le sombre comme sur le clair */
+.noel-phrase strong { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: #f2b24a;
+  text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.cond li.noel-phrase { font-weight: 600; }

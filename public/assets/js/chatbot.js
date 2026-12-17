@@ -155,6 +155,9 @@ const ACTIONS = {
 };
 function resolveActions(keys) {
   const out = [];
+  /* SAISON SEULE (17/12) : jusqu'au 31 à minuit, l'étudiant et l'adulte cèdent leur bouton à Noël,
+     qu'ils viennent de l'accueil ou de la réponse du serveur. */
+  if (noelActif()) keys = keys.map((k) => (/^(etudiant|adulte)\b/.test(String(k)) ? "noel" : k));
   for (const k of keys) {
     const [key, ...rest] = String(k).split(":");
     const def = ACTIONS[key.trim()];
