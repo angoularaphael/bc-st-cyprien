@@ -34,8 +34,12 @@
      (etiquette : « Annonce » sur un média), une souche à droite du talon
      dont le texte tourne quand l'offre change (souche : le vol de Blagnac).
 
+   v4 (28/12) : plus aucun son (une page ne sonne pas toute seule) ; le talon attend que son affiche soit
+   chargée ; il dit l'offre qu'il montre (événement « noel:talon »), pour que la carte de l'autre coin
+   montre l'autre.
+
    Réglage par site (avant ce script) :
-     window.NOEL_VITRINE = { fin, source, images, ancre, chat, talon, efface, muet,
+     window.NOEL_VITRINE = { fin, source, images, ancre, chat, talon, efface,
                              coin, bord, sol, cache, classe, etiquette, souche, soucheTitre }
        fin    : NOEL_FIN du site (rien après l'heure)
        source : utm_source du site
@@ -45,7 +49,6 @@
        chat   : sélecteur vrai quand l'assistant est OUVERT (à sa fermeture, la vitrine se relance)
        talon  : false si l'ancre est déjà un crochet (le gant d'États-Unis)
        efface : l'ancre (ou son parent) à effacer pendant que la vitrine est ouverte
-       muet   : fonction, vraie si le son du site est coupé
        coin   : sans ancre visible, le talon se pose au coin au lieu de disparaître
        bord   : marge au bord de l'écran, en px, ou fonction qui la rend (8 ; au coin : 16 au moins)
        sol    : hauteur au-dessus du bas de l'écran, au coin, en px (20)
@@ -91,7 +94,6 @@
       return n <= 0 ? "dernier jour" : "J-" + n;
     };
     var texte = function (s) { var d = document.createElement("span"); d.textContent = String(s); return d.innerHTML; };
-    var muet = function () { try { return C.muet ? !!C.muet() : false; } catch (e) { return false; } };
     var chatOuvert = function () { return !!(C.chat && document.querySelector(C.chat)); };
     var couvert = function () { return !!(C.cache && document.querySelector(C.cache)); };
     var classe = C.classe ? " " + C.classe : "";
@@ -200,7 +202,7 @@
       traits.forEach(function (tr, n) { tr.classList.toggle("is-fait", n < k); tr.classList.toggle("is-cours", n === k); tr.classList.remove("is-pause"); });
       void offres[k].offsetWidth;
       offres[k].classList.add("joue");
-      if (!reduit && !muet() && window.NoelSon && window.NoelSon.tinte) setTimeout(function () { if (ouverte) window.NoelSon.tinte(k ? 1318.5 : 1568); }, 160);
+      dire(k);
       debut = performance.now(); reste = DUREE;
       clearTimeout(pas); pas = setTimeout(suivant, reste);
     };
@@ -299,16 +301,22 @@
 
     /* le talon : il apparaît après le premier écran, passe de six à trois mois, respire ; il se cache quand l'assistant s'ouvre */
     var alterne = 0;
+    /* LES DEUX COINS DU RING (28/12) : l'offre montrée ici se dit au reste de la page ; la carte posée dans
+       l'autre coin prend alors l'autre offre. Les deux ne montrent jamais la même au même moment. */
+    var dire = function (k) { try { document.dispatchEvent(new CustomEvent("noel:talon", { detail: { k: k } })); } catch (e) { /* rien */ } };
     var tourner = function () {
       if (!t || ouverte) return;
       var vs = t.querySelectorAll(".nv-talon__v");
       alterne = (alterne + 1) % vs.length;
       [].forEach.call(vs, function (e, n) { e.classList.toggle("is-la", n === alterne); });
       if (souche && C.souche[alterne]) tourne(souche, C.souche[alterne]);
+      if (t.classList.contains("is-in")) dire(alterne);
       if (!reduit) { t.classList.remove("nv-talon--respire"); void t.offsetWidth; t.classList.add("nv-talon--respire"); }
     };
     var etat = function () {
       if (!t || ouverte) return;   /* ouverte : le talon est déjà effacé sous l'affiche, rien ne bouge */
+      var im = t.querySelector("img");
+      if (im && !(im.complete && im.naturalWidth)) return;   /* le talon n'apparaît qu'avec son affiche : jamais une boîte vide */
       var cache = chatOuvert() || couvert() || !placer();
       t.classList.toggle("nv-talon--cache", cache);
       t.classList.toggle("is-in", !cache && (scrollY > innerHeight * .35 || document.documentElement.scrollHeight <= innerHeight * 1.4));

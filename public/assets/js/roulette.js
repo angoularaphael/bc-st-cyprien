@@ -22,6 +22,8 @@
 import { ROULETTE } from "./data.js?v=33";
 /* Noël 2026 : le cadran ouvre sur les deux offres de Noël jusqu’au 31/12. */
 import { offresCadran } from "./noel.js?v=1";
+/* …et change de corps : une boule de verre rouge, le prix peint dessus. */
+import { batirBoule, armerBoule } from "./noel-boule.js?v=1";
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -76,6 +78,7 @@ function tickerHTML(list) {
 }
 
 function build(list, inline) {
+  if (list[0].noel) return batirBoule(list, inline, esc);
   const el = document.createElement(inline ? "div" : "aside");
   el.className = "rdial" + (inline ? " rdial--inline" : "");
   /* Le flottant est un <aside> : il a un rôle implicite, donc un nom
@@ -111,6 +114,7 @@ function build(list, inline) {
 
 /* Fait tourner le cadran et RECÂBLE le lien à chaque arrêt. */
 function arm(el, list) {
+  if (list[0].noel) { armerBoule(el, list, reduce); return; }
   const link = el.querySelector(".rdial__link");
   const price = el.querySelector(".rdial__price");
   const priceSr = el.querySelector(".rdial__sr");

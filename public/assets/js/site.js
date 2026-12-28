@@ -579,6 +579,9 @@ function armChatbot() {
    visiteur.
    ================================================================ */
 function presentationAssistant() {
+  /* Noël 2026 (Eddy, 28/12) : le crochet des offres vit juste au-dessus de la pastille ; ouvrir l’assistant au
+     même moment donnait l’impression que c’était lui qui le déclenchait. Il attend donc un clic jusqu’au 31. */
+  if (document.documentElement.hasAttribute("data-noel")) return;
   const CLE = "bcs-chat-auto", SEUIL_PX = 900, SEUIL_PART = 0.28;
   const pastille = document.querySelector("a.chatbot, .chatbot");
   if (!pastille) return;
